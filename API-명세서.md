@@ -20,7 +20,7 @@
 **Request Syntax**
 
 ```bash
-curl -X POST http://{SERVER_URL}/auth/login \
+curl -X POST http://{SERVER_URL}/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{ \
       	"id": "shane", \
@@ -30,7 +30,7 @@ curl -X POST http://{SERVER_URL}/auth/login \
 
 | 메서드 | 요청 URL |
 | --- | --- |
-| POST | http://{SERVER_URL}/auth/login |
+| POST | http://{SERVER_URL}/api/auth/login |
 
 \
 &nbsp;
@@ -83,14 +83,14 @@ curl -X POST http://{SERVER_URL}/auth/login \
 **Request Syntax**
 
 ```bash
-curl -X POST http://{SERVER_URL}/auth/token/reissue \
+curl -X POST http://{SERVER_URL}/api/auth/token/reissue \
   -H "Authorization: Bearer {API_KEY}" \
   -H "Content-Type: application/json"
 ```
 
 | 메서드 | 요청 URL |
 | --- | --- |
-| POST | http://{SERVER_URL}/auth/token/reissue |
+| POST | http://{SERVER_URL}/api/auth/token/reissue |
 
 \
 &nbsp;
@@ -159,12 +159,12 @@ curl -X POST http://{SERVER_URL}/auth/token/reissue \
 **Request Syntax**
 
 ```bash
-curl -X GET http://{SERVER_URL}/member/{memberId}
+curl -X GET http://{SERVER_URL}/api/account/member/{memberId}
 ```
 
 | 메서드 | 요청 URL |
 | --- | --- |
-| GET | http://{SERVER_URL}/member/{memberId} |
+| GET | http://{SERVER_URL}/api/account/member/{memberId} |
 
 \
 &nbsp;
@@ -208,7 +208,7 @@ curl -X GET http://{SERVER_URL}/member/{memberId}
 **Request Syntax**
 
 ```bash
-curl -X POST http://{SERVER_URL}/member \
+curl -X POST http://{SERVER_URL}/api/account/member \
   -H "Content-Type: application/json" \
   -d '{ \
       	"id": "shane", \
@@ -218,7 +218,7 @@ curl -X POST http://{SERVER_URL}/member \
 
 | 메서드 | 요청 URL |
 | --- | --- |
-| POST | http://{SERVER_URL}/member |
+| POST | http://{SERVER_URL}/api/account/member |
 
 \
 &nbsp;
