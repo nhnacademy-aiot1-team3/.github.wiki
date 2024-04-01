@@ -6,11 +6,11 @@
 
 | 구분   | API 명 | 설명 |
 |--------|--------|------|
-| 정보 조회 | [Login](##Login) | 사용자를 로그인시킵니다. |
-| 정보 생성 | [token 재발급](##Token-재발급) | 기존의 refresh token을 가지고 JWT token(access과 refresh) 재발급합니다. |
+| 정보 조회 | [Login](#login) | 사용자를 로그인시킵니다. |
+| 정보 생성 | [Token 재발급](#token-재발급) | 기존의 refresh token을 가지고 JWT token(access과 refresh) 재발급합니다. |
 
 <details>
-<summary> <h2> Login </h2> </summary>
+<summary> <h2>Login</h2> </summary>
 
 사용자를 로그인시킵니다.
 
@@ -73,7 +73,7 @@ curl -X POST http://{SERVER_URL}/auth/login \
 </details>
 
 <details>
-<summary> <h2> Token 재발급 </h2> </summary>
+<summary> <h2>Token 재발급</h2> </summary>
   
 기존의 refresh token을 가지고 JWT token(access과 refresh) 재발급합니다.
 
@@ -145,8 +145,8 @@ curl -X POST http://{SERVER_URL}/auth/token/reissue \
 
 | 구분   | API 명 | 설명 |
 |--------|--------|------|
-| 정보 조회 | [사용자 조회](##사용자-조회) | 특정한 사용자를 조회합니다. |
-| 정보 생성 | [사용자 생성](##사용자-생성) | 사용자를 생성합니다. |
+| 정보 조회 | [사용자 조회](#사용자-조회) | 특정한 사용자를 조회합니다. |
+| 정보 생성 | [사용자 생성](#사용자-생성) | 사용자를 생성합니다. |
 
 <details>
 <summary><h2>사용자 조회</h2></summary>
