@@ -1,4 +1,4 @@
 프로젝트를 하는 과정 공부한 흔적을 정리한 페이지입니다.
 
 ## 목록
-- [JWT Token 인증 Process](https://github.com/nhnacademy-aiot1-team3/.github/wiki/JWT-Token-%EC%9D%B8%EC%A6%9D-Process)
+- ### [JWT Token 인증 Process](https://github.com/nhnacademy-aiot1-team3/.github/wiki/JWT-Token-%EC%9D%B8%EC%A6%9D-Process)
