@@ -31,8 +31,18 @@ JSON 객체를 사용해서 토큰 자체에 정보들을 저장하고 있는 We
 
 \
 &nbsp;
-# 인증 순서
+# 인증 처리 방식
 
-**기본 단계**
+\
+&nbsp;
+**1. Gateway에서 처리**
 
-![image](https://github.com/nhnacademy-aiot1-team3/.github/assets/143979590/e7893304-2865-4c49-b41e-aba08a1b89a2)
+![image](https://github.com/nhnacademy-aiot1-team3/.github/assets/143979590/d711a47c-94cb-4e6a-888d-acaecfaf6c3b)
+
+\
+&nbsp;
+**2. Front에서 처리**
+
+![image](https://github.com/nhnacademy-aiot1-team3/.github/assets/143979590/1864dd5e-8394-4f6d-9d08-29ac5301f57d)
+
+
