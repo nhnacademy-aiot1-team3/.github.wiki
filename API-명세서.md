@@ -218,7 +218,7 @@ curl -X POST http://{SERVER_URL}/api/account/member \
 
 | 메서드 | 요청 URL |
 | --- | --- |
-| POST | http://{SERVER_URL}/api/account/member |
+| POST | http://{SERVER_URL}/api/account/member/register |
 
 \
 &nbsp;
