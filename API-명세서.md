@@ -208,7 +208,7 @@ curl -X GET http://{SERVER_URL}/api/account/member/{memberId}
 **Request Syntax**
 
 ```bash
-curl -X POST http://{SERVER_URL}/api/account/member \
+curl -X POST http://{SERVER_URL}/api/account/member/register \
   -H "Content-Type: application/json" \
   -d '{ \
       	"id": "shane", \
