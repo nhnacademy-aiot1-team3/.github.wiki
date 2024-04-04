@@ -1,6 +1,6 @@
 ### 문제 - build하고 배포하면 SonarQube에 코드 커버리지가 0%로 뜸
 
-### 해결책 - jacabo를 추가하기
+### 해결책 - jacoco를 추가하기
 
 **pom.xml에 추가**
 
