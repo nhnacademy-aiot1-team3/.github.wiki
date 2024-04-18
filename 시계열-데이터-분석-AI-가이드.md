@@ -1,123 +1,6 @@
+# TimeSeries 📈 ARIMA, Prophet, ADF, PACF... 📚 Beginner to Pro
 
-```python
-
-# IMPORTANT: RUN THIS CELL IN ORDER TO IMPORT YOUR KAGGLE DATA SOURCES
-# TO THE CORRECT LOCATION (/kaggle/input) IN YOUR NOTEBOOK,
-# THEN FEEL FREE TO DELETE THIS CELL.
-# NOTE: THIS NOTEBOOK ENVIRONMENT DIFFERS FROM KAGGLE'S PYTHON
-# ENVIRONMENT SO THERE MAY BE MISSING LIBRARIES USED BY YOUR
-# NOTEBOOK.
-
-import os
-import sys
-from tempfile import NamedTemporaryFile
-from urllib.request import urlopen
-from urllib.parse import unquote, urlparse
-from urllib.error import HTTPError
-from zipfile import ZipFile
-import tarfile
-import shutil
-
-CHUNK_SIZE = 40960
-DATA_SOURCE_MAPPING = 'acea-water-prediction:https%3A%2F%2Fstorage.googleapis.com%2Fkaggle-competitions-data%2Fkaggle-v2%2F24191%2F1894096%2Fbundle%2Farchive.zip%3FX-Goog-Algorithm%3DGOOG4-RSA-SHA256%26X-Goog-Credential%3Dgcp-kaggle-com%2540kaggle-161607.iam.gserviceaccount.com%252F20240418%252Fauto%252Fstorage%252Fgoog4_request%26X-Goog-Date%3D20240418T022711Z%26X-Goog-Expires%3D259200%26X-Goog-SignedHeaders%3Dhost%26X-Goog-Signature%3D85b001014fd89690ffebd1ce03239560d7a130de46589dda453d13bb13daf36ba110b1244a29d57ac6dc3a3b25e0f43e9d390d5a72db6d89104bc6f1f0945379bc534119e4e3a88ff867c1494fcfb00419e65c739f13c6949d9e1203220eb4139276fdc4ffe5a530aeed1df18cc8a5c7ac4053fb0b8c323fd87ca23cacb61ec656ff5d6fadaf59d0624665bfa45023c63a8db5995d49712c928a984bcd52277a18e4d8c1d9357ec5f5f9fd6c18cefabedb593717706a61070fb99bd2a6dc927c80aaafc6a2b7358dc63c7b870a849cfb7c647191a638040b79c87cf6090dcb2f9562c9e210238a4bfaf22870e2dd8bd535467f9783733460e565e4e9f127159c'
-
-KAGGLE_INPUT_PATH='/kaggle/input'
-KAGGLE_WORKING_PATH='/kaggle/working'
-KAGGLE_SYMLINK='kaggle'
-
-!umount /kaggle/input/ 2> /dev/null
-shutil.rmtree('/kaggle/input', ignore_errors=True)
-os.makedirs(KAGGLE_INPUT_PATH, 0o777, exist_ok=True)
-os.makedirs(KAGGLE_WORKING_PATH, 0o777, exist_ok=True)
-
-try:
-  os.symlink(KAGGLE_INPUT_PATH, os.path.join("..", 'input'), target_is_directory=True)
-except FileExistsError:
-  pass
-try:
-  os.symlink(KAGGLE_WORKING_PATH, os.path.join("..", 'working'), target_is_directory=True)
-except FileExistsError:
-  pass
-
-for data_source_mapping in DATA_SOURCE_MAPPING.split(','):
-    directory, download_url_encoded = data_source_mapping.split(':')
-    download_url = unquote(download_url_encoded)
-    filename = urlparse(download_url).path
-    destination_path = os.path.join(KAGGLE_INPUT_PATH, directory)
-    try:
-        with urlopen(download_url) as fileres, NamedTemporaryFile() as tfile:
-            total_length = fileres.headers['content-length']
-            print(f'Downloading {directory}, {total_length} bytes compressed')
-            dl = 0
-            data = fileres.read(CHUNK_SIZE)
-            while len(data) > 0:
-                dl += len(data)
-                tfile.write(data)
-                done = int(50 * dl / int(total_length))
-                sys.stdout.write(f"\r[{'=' * done}{' ' * (50-done)}] {dl} bytes downloaded")
-                sys.stdout.flush()
-                data = fileres.read(CHUNK_SIZE)
-            if filename.endswith('.zip'):
-              with ZipFile(tfile) as zfile:
-                zfile.extractall(destination_path)
-            else:
-              with tarfile.open(tfile.name) as tarfile:
-                tarfile.extractall(destination_path)
-            print(f'\nDownloaded and uncompressed: {directory}')
-    except HTTPError as e:
-        print(f'Failed to load (likely expired) {download_url} to path {destination_path}')
-        continue
-    except OSError as e:
-        print(f'Failed to load {download_url} to path {destination_path}')
-        continue
-
-print('Data source import complete.')
-
-```
-
-
-```python
-import numpy as np # linear algebra
-import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)
-
-import seaborn as sns # Visualization
-import matplotlib.pyplot as plt # Visualization
-from colorama import Fore
-
-from sklearn.metrics import mean_absolute_error, mean_squared_error
-import math
-
-import warnings # Supress warnings
-warnings.filterwarnings('ignore')
-
-np.random.seed(7)
-```
-
-
-```python
-# This Python 3 environment comes with many helpful analytics libraries installed
-# It is defined by the kaggle/python Docker image: https://github.com/kaggle/docker-python
-# For example, here's several helpful packages to load
-
-import numpy as np # linear algebra
-import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)
-
-# Input data files are available in the read-only "../input/" directory
-# For example, running this (by clicking run or pressing Shift+Enter) will list all files under the input directory
-
-import os
-for dirname, _, filenames in os.walk('/kaggle/input'):
-    for filename in filenames:
-        # print(os.path.join(dirname, filename))
-        pass
-
-# You can write up to 20GB to the current directory (/kaggle/working/) that gets preserved as output when you create a version using "Save & Run All"
-# You can also write temporary files to /kaggle/temp/, but they won't be saved outside of the current session
-```
-
-# <p style="background-color:skyblue; font-family:newtimeroman; font-size:180%; text-align:center">TimeSeries 📈 ARIMA, Prophet, ADF, PACF... 📚 Beginner to Pro</p>
-
-![Time-Series-Analysis.jpg](attachment:Time-Series-Analysis.jpg)
+![image](https://github.com/nhnacademy-aiot1-team3/.github/assets/143979590/fb1be227-ae89-424b-8985-842b02348c10)
 
 In this project I want to deep dive into TimeSeries analysis to show how to review the data, how to preview it and how to engineering.
 
@@ -157,41 +40,11 @@ I also want to explore some of the typical TimeSeries topics such as:
 * [7. References](#7)
 
 
-```python
-df = pd.read_csv("../input/acea-water-prediction/Aquifer_Petrignano.csv")
-df.head()
-```
 
 
-```python
-# Remove old rows
-df = df[df.Rainfall_Bastia_Umbra.notna()].reset_index(drop=True)
-# Remove not usefull columns
-df = df.drop(['Depth_to_Groundwater_P24', 'Temperature_Petrignano'], axis=1)
-```
-
-
-```python
-# Simplify column names
-df.columns = ['date', 'rainfall', 'depth_to_groundwater', 'temperature', 'drainage_volume', 'river_hydrometry']
-
-targets = ['depth_to_groundwater']
-features = [feature for feature in df.columns if feature not in targets]
-df.head()
-```
-
-Since this is a TimeSeries problem, we have to parse 'date' column
-
-
-```python
-from datetime import datetime, date
-
-df['date'] = pd.to_datetime(df['date'], format = '%d/%m/%Y')
-df.head().style.set_properties(subset=['date'], **{'background-color': 'dodgerblue'})
-```
 
 <a id='1'></a>
-# <p style="background-color:skyblue; font-family:newtimeroman; font-size:150%; text-align:center">1. Data visualization 📊</p>
+# 1. Data visualization 📊
 
 Features:
 * **Rainfall** indicates the quantity of rain falling (mm)
@@ -216,7 +69,7 @@ for i, column in enumerate(df.drop('date', axis=1).columns):
 ```
 
 <a id='2'></a>
-# <p style="background-color:skyblue; font-family:newtimeroman; font-size:150%; text-align:center">2. Data Preprocessing ⚙️</p>
+# 2. Data Preprocessing ⚙️
 
 ## Chronological Order and Equidistant Timestamps
 
