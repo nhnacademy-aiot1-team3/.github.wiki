@@ -167,6 +167,9 @@
   * 정확하게는 0을 중심으로하는 신뢰구간(95%에선 $0±{{1.96} \over \sqrt{n}}$)에 진입하는 최초의 시점을 p값으로 설정합니다.
 * 시계열 데이터가 AR의 특성을 띄는 경우 PACF는 급격하게 감소합니다.
 
+---
+# 예제
+
 ## 3. Python 실습 (ARIMA)
 
 * Bindukuri 지역의 일간 평균기온 시계열 데이터를 통한 python 실습입니다.
@@ -428,3 +431,216 @@ p-value : 0.0000
 '''
 # 영가설 기각 : 단위근이 없다. 정상시계열이다.
 ```
+
+### ARIMA로 평년 기온 예측하기
+
+* ACF, PACF 실시 및 시각화
+
+```python
+# ACF and PACF 
+from statsmodels.tsa.stattools import acf, pacf
+
+# ACF
+acf_20 = acf(x=ts_diff2, nlags=20)
+# PACF
+pacf_20 = pacf(x=ts_diff2, nlags=20, method='ols')
+
+# 95% 신뢰구간 계산하기
+confidence = 1.96/np.sqrt(len(ts_diff2))
+
+# 시각화
+plt.figure(figsize=(8,4))
+# ACF
+plt.subplot(1,2,1)
+plt.plot(acf_20)
+plt.axhline(y=0, linestyle='--', alpha=0.5)
+plt.axhline(y=-confidence, linestyle='--', alpha=0.5)
+plt.axhline(y=confidence, linestyle='--', alpha=0.5)
+plt.title('AutoCorrelation Function')
+# PACF
+plt.subplot(1,2,2)
+plt.plot(pacf_20)
+plt.axhline(y=0, linestyle='--', alpha=0.5)
+plt.axhline(y=-confidence, linestyle='--', alpha=0.5)
+plt.axhline(y=confidence, linestyle='--', alpha=0.5)
+plt.title('Partial AutoCorrelation Function')
+
+plt.tight_layout()
+```
+
+* ![image](https://github.com/nhnacademy-aiot1-team3/.github/assets/143979590/f231e7ef-2687-42bf-a70d-5db9b5b2fce3)
+
+* lag를 20에서 10정도로 줄여서 봐도 무방할 듯
+
+```python
+# ACF
+acf_10 = acf(x=ts_diff2, nlags=10)
+# PACF
+pacf_10 = pacf(x=ts_diff2, nlags=10, method='ols')
+
+# 95% 신뢰구간
+confidence = 1.96/np.sqrt(len(ts_diff2))
+
+# 시각화
+plt.figure(figsize=(8,4))
+
+plt.subplot(1,2,1)
+plt.plot(acf_10)
+plt.axhline(y=0, linestyle='--', alpha=0.5)
+plt.axhline(y=-confidence, linestyle='--', alpha=0.5)
+plt.axhline(y=confidence, linestyle='--', alpha=0.5)
+plt.title('AutoCorrelation Function')
+
+plt.subplot(1,2,2)
+plt.plot(pacf_10)
+plt.axhline(y=0, linestyle='--', alpha=0.5)
+plt.axhline(y=-confidence, linestyle='--', alpha=0.5)
+plt.axhline(y=confidence, linestyle='--', alpha=0.5)
+plt.title('Partial AutoCorrelation Function')
+
+plt.tight_layout()
+```
+
+* ![image](https://github.com/nhnacademy-aiot1-team3/.github/assets/143979590/6d6bb20e-3b5f-4090-a70b-cb64d6879d57)
+
+```python
+# ARIMA(p, d, q)
+# 최적 q값 (신뢰구간 최초 진입 시점)
+	# ACF (q, MA) = 3
+# 최적 p값 (신뢰구간 최초 진입 시점)
+	# PACF (p, AR) = 6 
+
+# 예상되는 최적의 ARIMA 모델
+	# ARIMA(6, 1, 3)
+```
+
+* ARMA(1,1) = ARIMA(1,0,1) 실시해보기 (벤치마크)
+
+```python
+# ARIMA
+from statsmodels.tsa.arima.model import ARIMA
+
+# index를 period로 변환해주어야 warning이 뜨지 않음
+ts_copy = ts.copy()
+ts_copy.index = pd.DatetimeIndex(ts_copy.index).to_period('D')
+
+# 예측을 시작할 위치(이후 차분을 적용하기 때문에 맞추어주었음
+start_idx = ts_copy.index[1]
+
+# ARIMA(1,0,1)
+model1 = ARIMA(ts_copy, order=(1,0,1))
+# fit model
+model1_fit = model1.fit()
+
+# 전체에 대한 예측 실시
+forecast1 = model1_fit.predict(start=start_idx)
+```
+
+* 예측 시각화 및 오차함수(MSE) 함수 정의 및 실시
+
+```python
+from sklearn.metrics import mean_squared_error
+
+def plot_and_error(data, forecast):
+    # MSE 계산
+    mse = mean_squared_error(data, forecast)
+    # 시각화
+    plt.figure(figsize=(11,5))
+    plt.plot(data, color='blue', alpha=0.25 , label='Original')
+    plt.plot(forecast, color='red', label='predicted')
+    plt.title("Time Series Forecast")
+    plt.ylabel("Mean Temperature")
+    plt.legend()
+    plt.show()
+    # MSE 출력
+    print('Mean Squared Error : {:.4f}'.format(mse))
+
+plot_and_error(ts[1:], forecast1)
+```
+
+* ![image](https://github.com/nhnacademy-aiot1-team3/.github/assets/143979590/414e4daa-b5d2-4442-b776-6044bf252103)
+
+* 최적화 파라미터로 ARIMA실시해보기
+
+```python
+# 모델 파라미터 최적화 (p=6, d=1, q=3)
+model2 = ARIMA(ts_copy, order=(6,1,3))
+# fit
+model2_fit = model2.fit()
+# 예측
+forecast2 = model2_fit.predict(start=start_idx)
+# 시각화 및 MSE 연산
+plot_and_error(ts[1:], forecast2)
+```
+
+* ![image](https://github.com/nhnacademy-aiot1-team3/.github/assets/143979590/1f76f7d8-1ba9-49df-9ea4-70b547bb2796)
+
+* MSE가 상대적으로 줄어들었으므로(1.8389 -> 1.7304)성능의 개선이 이루어 졌음을 확인 가능!
+
+## 4. Python 실습 2 - Auto ARIMA
+
+* 현재까지는 ARIMA의 p,d,q값을 직접적으로 설정하는 방식을 통해 모델링과 최적화를 진행하였지만, ACF나 PACF의 경우엔 다소 주관적으로 판단해야하는 경우가 있었습니다.
+* Auto ARIMA는 이러한 파라미터의 탐색과정을 자동화하여 보다 쉽고 정확하게 가장 높은 성능을 이끌어 낼 수 있도록 최적화할 수 있도록 하는 Tool이며, Auto ARIMA를 지원하는 다양한 라이브러리들이 있습니다.
+  * 보통 머신러닝에서는 Grid Search나 Bayesian Search를 통해 하이퍼파라미터를 최적화하는데, Auto ARIMA는 Bayesian Search의 방식에 좀 더 가까운 방식으로 동작합니다.
+  * stepwise algorithm : Hyndman and Khandakar (2008)의 알고리즘으로 가능한 모든 조합을 찾는 것이 아닌 주어진 상황에서 확률적으로 파라미터들을 바꾸어보면서 최적화를 진행하는 방식
+* 본 실습에서는 pmdarima라는 파이썬 라이브러리를 통해 Auto ARIMA를 실시하였습니다.
+  * 2017년의 주식정보를 통해 2018년도의 주식가격을 예측해보고, 실제값과 얼만큼의 차이가 나는지를 확인해보는 것이 목표!
+
+```python
+# 기본 라이브러리 불러오기
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+```
+
+### 데이터 불러오기
+
+* 어느정도 가공을 거친 데이터를 이용하였고, 기업명은 익명으로 처리하였습니다.
+
+```python
+# 데이터 불러오기 (첫 열을 datetime형태로 인덱스로 지정하여 불러오기)
+df0 = pd.read_csv('stock_data.csv', index_col=0, parse_dates=True)
+df0.info()
+'''
+<class 'pandas.core.frame.DataFrame'>
+DatetimeIndex: 312 entries, 2017-01-03 to 2018-03-29
+Data columns (total 2 columns):
+ #   Column     Non-Null Count  Dtype  
+---  ------     --------------  -----  
+ 0   company_A  312 non-null    float64
+ 1   company_M  312 non-null    float64
+dtypes: float64(2)
+memory usage: 7.3 KB
+'''
+```
+
+* 불러온 데이터 확인
+
+```python
+print(df0.shape)
+display(df0.head())
+display(df0.tail())
+```
+
+* ![image](https://github.com/nhnacademy-aiot1-team3/.github/assets/143979590/49e384ad-7ad1-4099-9a90-f1f65f955d38)
+
+* 결측치 확인
+
+```python
+df0.isnull().sum()
+'''
+company_A    0
+company_M    0
+dtype: int64
+'''
+```
+
+* 필요한 column만 남기기 (A회사 데이터만 남기기)
+
+```python
+stock_a = df0[['company_A']]
+stock_a
+```
+
+* 
