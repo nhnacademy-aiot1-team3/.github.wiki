@@ -643,4 +643,249 @@ stock_a = df0[['company_A']]
 stock_a
 ```
 
-* 
+* ![image](https://github.com/nhnacademy-aiot1-team3/.github/assets/143979590/764625e6-3211-4ac0-84ab-05d071294ce1)
+
+### 데이터 분리
+
+* 앞의 80% 데이터는 train 데이터로, 뒤의 20% 데이터는 test 데이터로 나누기
+  * 시계열 데이터는 시간 변수에 따른 자기상관성이 있기 때문에 함부로 shuffle을 통한 분리를 실시할 수 없는 것이 특징입니다.
+
+```python
+train = stock_a['company_A'][:int(0.8*len(stock_a))]
+test = stock_a['company_A'][int(0.8*len(stock_a)):]
+```
+
+* 시각화로 확인하기
+
+```python
+train.plot(label='Train')
+test.plot(label='Test')
+plt.legend()
+plt.show()
+```
+
+* ![image](https://github.com/nhnacademy-aiot1-team3/.github/assets/143979590/5debb679-80b1-47ac-b052-d0a208b9a6b8)
+
+* 트렌드와 주기성이 있는 것으로 보이므로 차분을 통해 정상성 데이터로 만들어주어야 할 듯 합니다.
+
+### 최적 차분 수 구하기
+
+* pmdarima라이브러리를 통해 최적의 차분 수를 구함
+  * arima에 최적화된 라이브러리로 다양한 ARIMA관련 기능들을 포함하고 있습니다.
+  * https://alkaline-ml.com/pmdarima/index.html
+* KPSS와 ADF모두 지원하므로 둘 모두 시행하여 최대값으로 ARIMA의 d값을 결정
+
+```python
+import pmdarima as pm
+
+kpss_diffs = pm.arima.ndiffs(train, alpha=0.05, test='kpss', max_d=5)
+adf_diffs = pm.arima.ndiffs(train, alpha=0.05, test='adf', max_d=5)
+n_diffs = max(kpss_diffs, adf_diffs)
+
+print(f"Optimized 'd' = {n_diffs}")
+
+'''
+Optimized 'd' = 1
+'''
+```
+
+* 1차 차분만으로도 정상성을 만족할 수 있으므로 d값은 1로 설정
+
+### Auto ARIMA를 통한 모델링
+
+* pmdarima.auto_arima의 파라미터들
+  * [pmdarima.arima.auto_arima (웹페이지)](https://alkalineml.com/pmdarima/modules/generated/pmdarima.arima.auto_arima.html#pmdarima.arima.auto_arima)
+
+```python
+# 직접 지정해주어 모델링 실시
+model = pm.auto_arima(y=train,		# 데이터
+                      d=n_diffs,	# 차분 (d), 기본값 = None
+                      start_p= 0,	# 시작 p값, 기본값 = 2
+                      max_p = 5,	# p 최대값, 기본값 = 5
+                      start_q= 0,	# 시작 q값, 기본값 = 2
+                      max_q = 5,	# q 최대값, 기본값 = 5
+                      m=1,			# season의 주기, 기본값 = 1
+                      seasonal=False,	# sARIMA를 실시, 기본값 = True
+                      stepwise=True,	# stepwise algorithm, 기본값 = True
+                      trace=True)		# 각 step을 출력할지, 기본값 = False
+
+'''
+Performing stepwise search to minimize aic
+ ARIMA(0,1,0)(0,0,0)[0] intercept   : AIC=967.793, Time=0.01 sec
+ ARIMA(1,1,0)(0,0,0)[0] intercept   : AIC=969.462, Time=0.03 sec
+ ARIMA(0,1,1)(0,0,0)[0] intercept   : AIC=969.432, Time=0.07 sec
+ ARIMA(0,1,0)(0,0,0)[0]             : AIC=969.948, Time=0.01 sec
+ ARIMA(1,1,1)(0,0,0)[0] intercept   : AIC=971.366, Time=0.14 sec
+
+Best model:  ARIMA(0,1,0)(0,0,0)[0] intercept
+Total fit time: 0.266 seconds
+'''
+```
+
+* 위에서는 0부터 지정하여 실시하였지만, 필요한 파라미터를 제외하고 모든 값을 기본값으로 설정하여 모델링을 다시 진행해보았습니다.
+
+```python
+model2 = pm.auto_arima(train, d=1, seasonal=False, trace=True)
+
+'''
+Performing stepwise search to minimize aic
+ ARIMA(2,1,2)(0,0,0)[0] intercept   : AIC=966.160, Time=0.33 sec
+ ARIMA(0,1,0)(0,0,0)[0] intercept   : AIC=967.793, Time=0.01 sec
+ ARIMA(1,1,0)(0,0,0)[0] intercept   : AIC=969.462, Time=0.03 sec
+ ARIMA(0,1,1)(0,0,0)[0] intercept   : AIC=969.432, Time=0.04 sec
+ ARIMA(0,1,0)(0,0,0)[0]             : AIC=969.948, Time=0.01 sec
+ ARIMA(1,1,2)(0,0,0)[0] intercept   : AIC=972.919, Time=0.10 sec
+ ARIMA(2,1,1)(0,0,0)[0] intercept   : AIC=972.738, Time=0.13 sec
+ ARIMA(3,1,2)(0,0,0)[0] intercept   : AIC=969.483, Time=0.52 sec
+ ARIMA(2,1,3)(0,0,0)[0] intercept   : AIC=971.491, Time=0.22 sec
+ ARIMA(1,1,1)(0,0,0)[0] intercept   : AIC=971.366, Time=0.14 sec
+ ARIMA(1,1,3)(0,0,0)[0] intercept   : AIC=972.667, Time=0.13 sec
+ ARIMA(3,1,1)(0,0,0)[0] intercept   : AIC=973.267, Time=0.13 sec
+ ARIMA(3,1,3)(0,0,0)[0] intercept   : AIC=966.431, Time=0.57 sec
+ ARIMA(2,1,2)(0,0,0)[0]             : AIC=968.841, Time=0.20 sec
+
+Best model:  ARIMA(2,1,2)(0,0,0)[0] intercept
+Total fit time: 2.567 seconds
+'''
+```
+
+* 초기값이 달라지는 경우엔 최적화된 값을 찾아가는 과정과 결과가 달라짐을 알 수 있고, 이는 stepwise algorithm을 따르기 때문에 발생하는 차이입니다.
+  * 두번째 모델의 AIC 점수가 더 낮게 나왔으므로 ARIMA(2,1,2)를 최종적인 모델로 선정하고 예측을 실시해보도록 하겠음
+
+### 최적화된 ARIMA 모델 분석
+
+```python
+model2.summary()
+```
+
+* ![image](https://github.com/nhnacademy-aiot1-team3/.github/assets/143979590/4d033cc5-5c4f-485c-b05d-bd3e338235b9)
+
+* 시각화를 통한 정상성 확인
+  * pmdarima에서 제공하는 plot_diagnostics 기능을 이용
+  * Correlogram은 ACF 그래프를 의미
+
+```python
+model2.plot_diagnostics(figsize=(16,8))
+plt.show()
+```
+
+![image](https://github.com/nhnacademy-aiot1-team3/.github/assets/143979590/3d1baba8-bf0a-4349-8eb8-15e3ccb1044a)
+
+### 예측 및 평가
+
+* 훈련에는 적용되지 않은 테스트데이터를 통해 예측을 실시해봅니다.
+
+```python
+test.shape
+'''
+(63,)
+'''
+```
+
+* 한번에 예측을 진행해봅니다 (트렌드만을 고려한 예측이 실시됩니다)
+
+```python
+# 예측 -> 리스트로 변환
+pred = model2.predict(n_periods=len(test)).to_list()
+# 데이터프레임 생성
+test_pred = pd.DataFrame({'test':test, 'pred':pred}, index=test.index)
+test_pred
+```
+
+![image](https://github.com/nhnacademy-aiot1-team3/.github/assets/143979590/102e2d04-f7c1-4d1a-b7db-7e17517c89ed)
+
+* 시각화로 확인해보기
+
+```python
+plt.plot(train, label='Train')
+plt.plot(test, label='Test')
+plt.plot(test_pred.pred, label='Predicted')
+plt.legend()
+plt.show()
+```
+
+![image](https://github.com/nhnacademy-aiot1-team3/.github/assets/143979590/a449fc2f-21f1-4b80-a310-4c3079af812a)
+
+* 이번에는 한 지점에 대한 예측을 진행하고 모델을 업데이트 하는 방식으로 예측을 진행해보도록 하겠습니다. (트렌드 이외에도 변동요인들이 모두 반영됩니다)
+
+```python
+# one point forcast 함수 정의, 신뢰구간도 함께 담아보기
+def forcast_one_step():
+    fc, conf = model2.predict(n_periods=1, return_conf_int=True)
+    return fc.tolist()[0], np.asarray(conf).tolist()[0]
+
+# 값들을 담을 빈 리스트를 생성
+y_pred = []
+pred_upper = []
+pred_lower = []
+
+# for문을 통한 예측 및 모델 업데이트를 반복함
+for new_ob in test:
+    fc, conf = forcast_one_step()
+    y_pred.append(fc)
+    pred_upper.append(conf[1])
+    pred_lower.append(conf[0])
+    model2.update(new_ob)
+```
+
+* 예측 결과를 데이터프레임으로 만들기
+
+```python
+test_pred2 = pd.DataFrame({'test':test, 'pred':y_pred})
+y_pred_df = test_pred2['pred']	# Series로 반환
+y_pred_df
+'''
+Date
+2017-12-28    170.843675
+2017-12-29    171.682863
+2018-01-02    169.646252
+2018-01-03    172.295839
+2018-01-04    172.064889
+                 ...    
+2018-03-23    169.268631
+2018-03-26    165.184800
+2018-03-27    172.805556
+2018-03-28    168.247672
+2018-03-29    166.840596
+Name: pred, Length: 63, dtype: float64
+'''
+```
+
+* 시각화로 확인
+
+```python
+plt.plot(train, label='Train')
+plt.plot(test, label='Test')
+plt.plot(y_pred_df, label='Predicted')
+plt.legend()
+plt.show()
+```
+
+* ![image](https://github.com/nhnacademy-aiot1-team3/.github/assets/143979590/665c7860-f78f-417f-b280-0fc9d1471a5d)
+
+* 업데이트된 모델 분석
+
+```python
+model2.summary()
+```
+
+* ![image](https://github.com/nhnacademy-aiot1-team3/.github/assets/143979590/9abeb6ef-4446-4bd0-b3ac-4eb510457982)
+
+* 예측 모델 오차 계산 (MAPE)
+
+```python
+# sklearn으로 MAPE 계산
+from sklearn.metrics import mean_absolute_percentage_error
+print(f"MAPE : {mean_absolute_percentage_error(test, y_pred):.3f}")
+'''
+MAPE : 0.013
+'''
+
+# numpy로 직접 계산
+def MAPE(y_test, y_pred): 
+	return np.mean(np.abs((test - y_pred) / y_test)) 
+print(f"MAPE : {MAPE(test, y_pred):.3f}")
+'''
+MAPE : 0.013
+'''
+```
