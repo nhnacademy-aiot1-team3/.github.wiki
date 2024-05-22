@@ -22,9 +22,9 @@
 ```bash
 curl -X POST http://{SERVER_URL}/api/auth/login \
   -H "Content-Type: application/json" \
-  -d '{ \
-      	"id": "shane", \
-        "password": "shaneiscool" \
+  -d '{ 
+      	"id": "shane",
+        "password": "shaneiscool"
       }'
 ```
 
@@ -208,9 +208,9 @@ curl -X GET http://{SERVER_URL}/api/account/member/{memberId}
 ```bash
 curl -X POST http://{SERVER_URL}/api/account/member/register \
   -H "Content-Type: application/json" \
-  -d '{ \
-      	"id": "shane", \
-        "password": "shaneiscool" \
+  -d '{ 
+      	"id": "shane", 
+        "password": "shaneiscool" 
       }'
 ```
 
@@ -276,9 +276,9 @@ curl -X POST http://{SERVER_URL}/api/account/member/register \
 ```bash
 curl -X POST http://{SERVER_URL}/predict/temp \
   -H "Content-Type: application/json" \
-  -d '{ \
-      	"dates": ["2024-05-03 00:00:00","2024-05-03 01:00:00","2024-05-03 02:00:00","2024-05-03 03:00:00", "2024-05-03 04:00:00"], \
-        "values": [23.0, 24.1, 24.57, 24.5, 25.2] \
+  -d '{ 
+      	"dates": ["2024-05-03 00:00:00","2024-05-03 01:00:00","2024-05-03 02:00:00","2024-05-03 03:00:00", "2024-05-03 04:00:00"], 
+        "values": [23.0, 24.1, 24.57, 24.5, 25.2] 
       }'
 ```
 
@@ -338,9 +338,9 @@ curl -X POST http://{SERVER_URL}/predict/temp \
 ```bash
 curl -X POST http://{SERVER_URL}/predict/elect \
   -H "Content-Type: application/json" \
-  -d '{ \
-      	"dates": ["2024-05-03 00:00:00","2024-05-03 01:00:00","2024-05-03 02:00:00","2024-05-03 03:00:00", "2024-05-03 04:00:00"], \
-        "values": [71.0, 72.1, 68.8, 58.07, 65.07] \
+  -d '{ 
+      	"dates": ["2024-05-03 00:00:00","2024-05-03 01:00:00","2024-05-03 02:00:00","2024-05-03 03:00:00", "2024-05-03 04:00:00"], 
+        "values": [71.0, 72.1, 68.8, 58.07, 65.07] 
       }'
 ```
 
