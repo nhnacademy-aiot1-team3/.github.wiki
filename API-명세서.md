@@ -392,7 +392,7 @@ curl -X POST http://{SERVER_URL}/predict/elect \
 | 구분   | API 명 | 설명 |
 |--------|--------|------|
 | 정보 조회 | [모든 멤버 조회](#모든-멤버-조회) | 모든 멤버 조회합니다. |
-| 정보 생성 | [사용자 생성](#사용자-생성) | 사용자를 생성합니다. |
+| 정보 조회 | [roleId, stateId에 맞는 멤버 조회](#roleId,-stateId에-맞는-멤버-조회) | roleId, stateId 에 맞는 멤버 조회합니다. |
 
 <details>
 <summary><h2>모든 멤버 조회</h2></summary>
@@ -470,9 +470,9 @@ curl -X GET http://{SERVER_URL}/api/account/member/list \
 
 </details>
 
-
-- memberList(roleId, stateId에 맞는 멤버 조회)
-
+<details>
+<summary><h2>roleId, stateId에 맞는 멤버 조회</h2></summary>
+roleId, stateId에 맞는 멤버 조회합니다.
 
 | 기능 | method | path | queryString |
 | --- | --- | --- | --- |
@@ -522,6 +522,9 @@ Content-Length: 338
 | [].role | String | 멤버 역할 |
 | [].state | String | 멤버 상태 |
 | [].lastLoginDateTime | String | 마지막 로그인 일시 |
+
+</details>
+
 - modifyMember(멤버 권한 변경 - 성공)
 
 
