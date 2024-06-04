@@ -190,17 +190,21 @@ curl -X GET http://{SERVER_URL}/api/account/member/list \
 <summary><h2>roleId, stateId에 맞는 멤버 조회</h2></summary>
 roleId, stateId에 맞는 멤버 조회합니다.
 
-| 기능 | method | path | queryString |
-| --- | --- | --- | --- |
-| 조회 | GET | /api/account/member/list | ?roleId=2&stateId=1 |
-- Request
+### Request
+
+**Request Syntax**
 
 ```bash
-GET /api/account/member/list?roleId=2&stateId=1 HTTP/1.1
-Content-Type: application/json;charset=UTF-8
-Accept: application/json
-Host: localhost:8080
+curl -X GET http://{SERVER_URL}/api/account/member/list?roleId=2&stateId=1 \
+ -H "Content-Type": "application/json" \
+ -H "Accept": "application/json"
 ```
+
+| 메서드 | 요청 URL |
+| --- | --- |
+| GET | http://{SERVER_URL}/api/account/member/list |
+
+**Request Header**
 
 | Parameter | Description |
 | --- | --- |
