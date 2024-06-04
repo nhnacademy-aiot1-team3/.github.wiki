@@ -105,26 +105,23 @@ Date: Fri, 10 May 2024 05:14:02 GMT
 <summary><h2>상태 상관 없이 본인이 속한 조직을 제외한 조직 다 들고오기</h2></summary>
 상태 상관 없이 본인이 속한 조직을 제외한 조직 다 들고옵니다.
 
+### Request
 
-| 기능 | method | path | queryString |
-| --- | --- | --- | --- |
-| 조회 | GET | /api/account/organization/members-without/meme |  |
-- Request
-
-```jsx
-GET localhost:8090/api/account/organizations/members-without/me
-Content-Type: application/json
-X-USER-ID: testId2
+```bash
+curl -X GET http://{SERVER_URL}/api/account/organizations/members-without/me
+ -H "Content-Type": "application/json"
+ -H "X-USER-ID": "testId2"
 ```
 
-- Response - 200 (List 형태)
+| 메서드 | 요청 URL |
+| --- | --- |
+| GET | http://{SERVER_URL}/api/account/organization/members-without/meme |
 
-```jsx
-HTTP/1.1 200 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 08 May 2024 01:26:49 GMT
-
+### Response
+\
+&nbsp;
+**성공 시**
+```json
 [
   {
     "organizationId": 3,
@@ -161,16 +158,11 @@ Date: Wed, 08 May 2024 01:26:49 GMT
 ]
 ```
 
-- Error Response - 404
+\
+&nbsp;
+**없는 멤버일 때**
 
-없는 멤버
-
-```jsx
-HTTP/1.1 404 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 08 May 2024 02:28:59 GMT
-
+```json
 {
   "header": {
     "resultCode": 404,
