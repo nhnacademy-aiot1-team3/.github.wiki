@@ -525,8 +525,9 @@ Content-Length: 338
 
 </details>
 
-- modifyMember(멤버 권한 변경 - 성공)
-
+<details>
+<summary><h2>modifyMember(멤버 권한 변경 - 성공)</h2></summary>
+멤버 권한 변경 - 성공
 
 |  | method | path | queryString |
 | --- | --- | --- | --- |
@@ -554,9 +555,10 @@ Host: localhost:8080
 ```bash
 HTTP/1.1 200 OK
 ```
+</details>
 
-- modifyMember(멤버 권한 변경 - 실패)
-
+<details>
+<summary><h2>modifyMember(멤버 권한 변경 - 실패)</h2></summary>
 
 | 기능 | method | path | queryString |
 | --- | --- | --- | --- |
@@ -604,6 +606,8 @@ Content-Length: 226
 | header.resultMessage | String | 결과 메시지 |
 | header.localDateTime | String | 요청 시간 |
 | body.message | String | 실패 메시지 |
+
+</details>
 
 ---
 
