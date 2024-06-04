@@ -45,7 +45,7 @@ curl -X GET http://{SERVER_URL}/api/account/member/list \
 &nbsp;
 **Response Syntax**
 
-```bash
+```json
 [ 
  {
   "number" : 1,
@@ -126,7 +126,7 @@ curl -X GET http://{SERVER_URL}/api/account/member/list?roleId=2&stateId=1 \
 
 ### Response
 
-```bash
+```json
 [
  {
   "number" : 2,
@@ -209,7 +209,7 @@ HTTP/1.1 200 OK
 &nbsp;
 **실패 시**
 
-```bash
+```json
 {
   "header" : {
     "resultCode" : 404,
