@@ -59,7 +59,9 @@ curl -X GET http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorSn
 
 | 파라미터 | 타입 | 필수여부 | 설명 |
 | --- | --- | --- | --- |
-|  |  |  |  |
+| recordNumber | Long |  | id |
+| sensorSn | String |  | 센서의 시리얼넘버 |
+| sensorTypeId | Integer |  | 센서의 타입 id |
 
 </details>
 
@@ -110,6 +112,9 @@ curl -X POST http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorS
 
 | 파라미터 | 타입 | 필수여부 | 설명 |
 | --- | --- | --- | --- |
+| recordNumber | Long |  | id |
+| sensorSn | String |  | 센서의 시리얼넘버 |
+| sensorTypeId | Integer |  | 센서의 타입 id |
 
 </details>
 <details>
@@ -159,6 +164,9 @@ curl -X PUT http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorSn
 
 | 파라미터 | 타입 | 필수여부 | 설명 |
 | --- | --- | --- | --- |
+| recordNumber | Long |  | id |
+| sensorSn | String |  | 센서의 시리얼넘버 |
+| sensorTypeId | Integer |  | 센서의 타입 id |
 
 </details>
 <details>
@@ -204,5 +212,8 @@ curl -X DELETE http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{senso
 
 | 파라미터 | 타입 | 필수여부 | 설명 |
 | --- | --- | --- | --- |
+| recordNumber | Long |  | id |
+| sensorSn | String |  | 센서의 시리얼넘버 |
+| sensorTypeId | Integer |  | 센서의 타입 id |
 
 </details>
