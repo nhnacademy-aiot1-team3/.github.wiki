@@ -33,7 +33,7 @@ curl -X GET http://{SERVER_URL}/api/account/organizations \
 
 | 메서드 | 요청 URL |
 | --- | --- |
-| GET | /api/account/organizations |
+| GET | http://{SERVER_URL}/api/account/organizations |
 
 \
 &nbsp;
@@ -94,7 +94,7 @@ curl -X GET http://{SERVER_URL}/api/account/organizations/{organizationId} \
 
 | 메서드 | 요청 URL |
 | --- | --- |
-| GET | /api/account/organizations/{organizationId} |
+| GET | http://{SERVER_URL}/api/account/organizations/{organizationId} |
 
 \
 &nbsp;
@@ -154,7 +154,7 @@ curl -X POST http://{SERVER_URL}/api/account/organizations
 
 | 메서드 | 요청 URL |
 | --- | --- |
-| POST | /api/account/organizations |
+| POST | http://{SERVER_URL}/api/account/organizations |
 
 \
 &nbsp;
@@ -211,7 +211,7 @@ curl -X PUT http://{SERVER_URL}/organizations/{organizationId} \
 
 | 메서드 | 요청 URL |
 | --- | --- |
-| PUT | /api/account/organizations/{organizationId} |
+| PUT | http://{SERVER_URL}/api/account/organizations/{organizationId} |
 
 \
 &nbsp;
@@ -282,7 +282,7 @@ curl -X DELETE localhost:8090/api/account/organizations/{organizationId} \
 
 | 메서드 | 요청 URL |
 | --- | --- |
-| DELETE | /api/account/organizations/{organizationId} |
+| DELETE | http://{SERVER_URL}/api/account/organizations/{organizationId} |
 
 \
 &nbsp;
@@ -339,7 +339,7 @@ curl -X PUT http://{SERVER_URL}/api/account/organizations/{organizationId}/gatew
 
 | 메서드 | 요청 URL |
 | --- | --- |
-| PUT | /api/account/organizations/{organizationId}/gatewayAndController |
+| PUT | http://{SERVER_URL}/api/account/organizations/{organizationId}/gatewayAndController |
 
 \
 &nbsp;
@@ -391,7 +391,7 @@ curl -X DELETE http://{SERVER_URL}/api/account/organizations/{organizationId}/ga
 
 | 메서드 | 요청 URL |
 | --- | --- |
-| DELETE | /api/account/organizations/{organizationId}/gateway |
+| DELETE | http://{SERVER_URL}/api/account/organizations/{organizationId}/gateway |
 
 \
 &nbsp;
@@ -434,17 +434,18 @@ Date: Fri, 03 May 2024 04:54:41 GMT
 <summary><h2>controller 삭제</h2></summary>
 controller 삭제합니다. (controllerSn 삭제)
 
+### Request
 
-| 기능 | method | path | queryString |
-| --- | --- | --- | --- |
-| 삭제 | DELETE | /api/account/organizations/{organizationId}/controller |  |
-- Request
-
-```jsx
-DELETE localhost:8090/api/account/organizations/22/controller
-Content-Type: application/json
-Accept: application/json
+```bash
+curl -X DELETE http://{SERVER_URL}/api/account/organizations/{organizationId}/controller \
+ -H "Content-Type": "application/json" \
+ -H "Accept": "application/json"
 ```
+
+| 메서드 | 요청 URL |
+| --- | --- |
+| DELETE | http://{SERVER_URL}/api/account/organizations/{organizationId}/controller |
+
 \
 &nbsp;
 **Request Header**
@@ -454,22 +455,21 @@ Accept: application/json
 | Content-Type | String | 필수 | application/json |
 | Accept | String | 필수 | application/json |
 
-- Response body - 200
-
-```jsx
+### Response
+\
+&nbsp;
+**성공 시**
+```bash
 HTTP/1.1 204 
 Content-Type: application/json
 Date: Fri, 03 May 2024 04:56:10 GMT
 ```
 
-- Error Response - 404
+\
+&nbsp;
+**조회한 조직이 없을 시**
 
-```jsx
-HTTP/1.1 404 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Fri, 03 May 2024 04:56:39 GMT
-
+```json
 {
   "headers": {
     "resultCode": 404,
