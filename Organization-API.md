@@ -7,8 +7,8 @@
 | 구분   | API 명 | 설명 |
 |--------|--------|------|
 | 정보 조회 | [모든 조직 조회](#모든-조직-조회) | 모든 조직 조회합니다. |
-| 정보 조회 | [roleId, stateId에 맞는 멤버 조회](#roleId,-stateId에-맞는-멤버-조회) | roleId, stateId 에 맞는 멤버 조회합니다. |
-| 정보 수정 | [멤버 권한 변경](#멤버-권한-변경) | 멤버 권한 변경합니다. |
+| 정보 조회 | [원하는 조직 한개 조회](#원하는-조직-한개-조회) | 원하는 조직 한개 조회합니다. |
+| 정보 생성 | [새로운 조직 생성](#새로운-조직-생성) | 새로운 조직 생성합니다. |
 
 <details>
 <summary><h2>모든 조직 조회</h2></summary>
@@ -71,28 +71,40 @@ curl -X GET http://{SERVER_URL}/api/account/organizations \
 ```
 </details>
 
-- getOrganizations (원하는 조직 한개 조회)
+<details>
+<summary><h2>원하는 조직 한개 조회</h2></summary>
+원하는 조직 한개 조회합니다.
 
+### Request
 
-| 기능 | method | path | queryString |
-| --- | --- | --- | --- |
-| 조회 | GET | /api/account/organizations/{organizationId} |  |
-- Request
+\
+&nbsp;
+**Request Syntax**
 
-```jsx
-GET localhost:8090/api/account/organizations/3
-Content-Type: application/json
-Accept: application/json
+```bash
+curl -X GET http://{SERVER_URL}/api/account/organizations/{organizationId} \
+ -H "Content-Type": "application/json" \
+ -H "Accept" : "application/json"
 ```
 
-- Response body - 200
+| 메서드 | 요청 URL |
+| --- | --- |
+| GET | /api/account/organizations/{organizationId} |
 
-```jsx
-HTTP/1.1 200 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Thu, 02 May 2024 00:49:11 GMT
+\
+&nbsp;
+**Request Header**
 
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| Content-Type | String | 필수 | application/json |
+| Accept | String | 필수 | application/json |
+
+### Response
+\
+&nbsp;
+**성공 시**
+```json
 {
   "organizationId": 18,
   "organizationName": "nhn num1",
@@ -100,15 +112,10 @@ Date: Thu, 02 May 2024 00:49:11 GMT
   "controllerSn": null
 }
 ```
-
-- Error Response - 404(조회한 조직이 없을 경우)
-
-```jsx
-HTTP/1.1 404 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Thu, 02 May 2024 00:44:45 GMT
-
+\
+&nbsp;
+**조회한 조직이 없을 경우**
+```json
 {
   "headers": {
     "resultCode": 404,
@@ -120,72 +127,70 @@ Date: Thu, 02 May 2024 00:44:45 GMT
   }
 }
 ```
+</details>
 
-- postOrganization (새로운 조직 생성)
+<details>
+<summary><h2>새로운 조직 생성</h2></summary>
+새로운 조직 생성합니다.
 
 
-| 기능 | method | path | queryString |
-| --- | --- | --- | --- |
-| 생성 | POST | /api/account/organizations |  |
-- Request
+### Request
 
-```jsx
-POST localhost:8090/api/account/organizations
-Content-Type: application/json
-Accept: application/json
-
-{
-  "organizationName": "조직 이름",
-  "gatewaySn": "******",
-  "controllerSn": "*******"
-}
+```bash
+curl -X POST http://{SERVER_URL}/api/account/organizations
+ -H "Content-Type": "application/json" \
+ -H "Accept": "application/json" \
+ -d '{
+       "organizationName": "조직 이름",
+       "gatewaySn": "******",
+       "controllerSn": "*******"
+     }'
 ```
 
-- Response  - 201
+| 메서드 | 요청 URL |
+| --- | --- |
+| POST | /api/account/organizations |
 
-```jsx
-HTTP/1.1 201 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 01 May 2024 08:47:14 GMT
+\
+&nbsp;
+**Request Header**
 
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| Content-Type | String | 필수 | application/json |
+| Accept | String | 필수 | application/json |
+
+### Response
+\
+&nbsp;
+**성공 시**
+```json
 {
   "message": "success"
 }
 ```
-
-- Error Response - 400
-
-```jsx
-HTTP/1.1 400
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 01 May 2024 08:48:13 GMT
-
+\
+&nbsp;
+**이름이 같을 경우**
+```json
 {
   "headers": {
-    "resultCode": ***,
-    "resultMessage": "***********",
+    "resultCode": 400,
+    "resultMessage": "이미 존재하는 조직입니다",
     "localDateTime": "2024-05-01T17:48:13.764296321"
   },
   "body": {
-    "message": "*********"
+    "message": "이미 존재하는 조직입니다"
   }
 }
-
-// 이름이 같을 경우
-HEADERS
-실패 400
-resultMessage : 이미 존재하는 조직입니다
-
-BODY
-message : 이미 존재하는 조직입니다
 ```
+</details>
 
-- putOrganization (기존 조직 이름만 수정)
+<details>
+<summary><h2>기존 조직 이름만 수정</h2></summary>
+기존 조직 이름만 수정합니다.
 
 이름, gateway SerialNumber, controller SerialNumber를 수정함
-
 → gateway SerialNumber, controller SerialNumber를 null로 넣을 경우 기존 값 보존
 
 | 기능 | method | path | queryString |
@@ -253,8 +258,11 @@ Connection: close
   }
 }
 ```
+</details>
 
-- deleteOrganization (기존 조직 삭제)
+<details>
+<summary><h2>기존 조직 삭제</h2></summary>
+기존 조직 삭제합니다.
 
 
 | 기능 | method | path | queryString |
@@ -308,8 +316,11 @@ BODY
 message : 조회한 조직이 없습니다
 
 ```
+</details>
 
-- serialNumber 수정 (gatewaySn 혹은 controllerSn )
+<details>
+<summary><h2>serialNumber 수정 (gatewaySn 혹은 controllerSn)</h2></summary>
+serialNumber 수정합니다. (gatewaySn 혹은 controllerSn)
 
 
 | 기능 | method | path | queryString |
@@ -355,10 +366,11 @@ Date: Fri, 03 May 2024 01:39:13 GMT
   }
 }
 ```
+</details>
 
-
-
-- Gateway 삭제 (gatewaySn 삭제)
+<details>
+<summary><h2>Gateway 삭제 (gatewaySn 삭제)</h2></summary>
+Gateway 삭제합니다. (gatewaySn 삭제)
 
 
 | 기능 | method | path | queryString |
@@ -399,8 +411,11 @@ Date: Fri, 03 May 2024 04:54:03 GMT
   }
 }
 ```
+</details>
 
-- controller 삭제 (controllerSn 삭제)
+<details>
+<summary><h2>controller 삭제 (controllerSn 삭제)</h2></summary>
+controller 삭제합니다. (controllerSn 삭제)
 
 
 | 기능 | method | path | queryString |
@@ -441,3 +456,4 @@ Date: Fri, 03 May 2024 04:56:39 GMT
   }
 }
 ```
+</details>
