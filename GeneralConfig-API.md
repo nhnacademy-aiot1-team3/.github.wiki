@@ -220,7 +220,7 @@ curl -X PUT http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorSn
 
 | 메서드 | 요청 URL |
 | --- | --- |
-| GET | http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorSn}/sensorType/{sensorTypeId}/general |
+| PUT | http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorSn}/sensorType/{sensorTypeId}/general |
 
 \
 &nbsp;
