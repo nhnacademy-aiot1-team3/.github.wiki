@@ -1,4 +1,4 @@
-# Sensor API
+# GeneralConfig API
 
 generalConfig에 관한 기능 제공
 \
