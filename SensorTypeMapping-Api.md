@@ -6,16 +6,16 @@
 
 | 구분   | API 명 | 설명 |
 |--------|--------|------|
-| 매핑 조회 | [GetSensorTypeMapping](#getSensorTypeMapping) | 사용자를 로그인시킵니다. |
-| 매핑 생성 | [Token 재발급](#token-재발급) | 기존의 refresh token을 가지고 JWT token(access과 refresh) 재발급합니다. |
-| 매핑 수정 | [Login](#login) | 사용자를 로그인시킵니다. |
-| 매핑 삭제 | [Token 재발급](#token-재발급) | 기존의 refresh token을 가지고 JWT token(access과 refresh) 재발급합니다. |
-| 매핑 리스트 조회 | [Login](#login) | 사용자를 로그인시킵니다. |
+| 매핑 조회 | [GetSensorTypeMapping](#getSensorTypeMapping) | 센서 타입 매핑을 조회합니다. |
+| 매핑 생성 | [CreateSensorTypeMapping](#createSensorTypeMapping) | 센서 타입 매핑을 생성합니다. |
+| 매핑 수정 | [ModifySensorTypeMapping](#modifySensorTypeMapping) | 센서 타입 매핑을 수정합니다. |
+| 매핑 삭제 | [DeleteSensorTypeMapping](#deleteSensorTypeMapping) | 센서 타입 매핑을 삭제합니다. |
+| 매핑 리스트 조회 | [GetSensorTypeMappingList](#getSensorTypeMappingList) | 센서 타입 매핑 리스트를 조회합니다. |
 
 <details>
 <summary> <h2>GetSensorTypeMapping</h2> </summary>
 
-사용자를 로그인시킵니다.
+센서 타입 매핑을 조회합니다.
 
 ### Request
 \
@@ -23,17 +23,13 @@
 **Request Syntax**
 
 ```bash
-curl -X POST http://{SERVER_URL}/api/auth/login \
+curl -X POST http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorSn}/sensorTypeId/{sensorTypeId}/sensorTypeMapping \
   -H "Content-Type: application/json" \
-  -d '{ 
-      	"id": "shane",
-        "password": "shaneiscool"
-      }'
 ```
 
 | 메서드 | 요청 URL |
 | --- | --- |
-| POST | http://{SERVER_URL}/api/auth/login |
+| POST | http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorSn}/sensorTypeId/{sensorTypeId}/sensorTypeMapping |
 
 \
 &nbsp;
@@ -56,10 +52,9 @@ curl -X POST http://{SERVER_URL}/api/auth/login \
     "resultMessage": "로그인 성공"
   },
   "body": {
-    "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhY2Nlc3MtdG9rZW4iLCJtZW1iZXJJZCI6ImFkbWluIiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfQURNSU4ifSx7ImF1dGhvcml0eSI6IlJPTEVfQURNSU4xIn1dLCJpYXQiOjE3MTE5NTU3NjQsImV4cCI6MTcxMTk1OTM2NH0.EFT85SJAxdfHVXxDzQh0_8gecrQcavBVLrpHkdzhsQY",
-    "refreshToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJyZWZyZXNoLXRva2VuIiwibWVtYmVySWQiOiJhZG1pbiIsInJvbGVzIjpbeyJhdXRob3JpdHkiOiJST0xFX0FETUlOIn0seyJhdXRob3JpdHkiOiJST0xFX0FETUlOMSJ9XSwiaWF0IjoxNzExOTU1NzY0LCJleHAiOjE3MTIwNDIxNjR9.btUcpIYDzdzjSiBvXVDeF6bPdH27KKG5y_yHmkeS_e0",
-    "accessTokenExpireTime": 1711959365284,
-    "refreshTokenExpireTime": 1712042165284
+    "recordNumber": ,
+  "sensorSn": "",
+  "sensorTypeId": 
   }
 }
 ```
