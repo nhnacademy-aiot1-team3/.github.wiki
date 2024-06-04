@@ -23,8 +23,59 @@
 **Request Syntax**
 
 ```bash
-curl -X POST http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorSn}/sensorTypeId/{sensorTypeId}/sensorTypeMapping \
+curl -X GET http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorSn}/sensorTypeId/{sensorTypeId}/sensorTypeMapping \
   -H "Content-Type: application/json" \
+```
+
+| 메서드 | 요청 URL |
+| --- | --- |
+| GET | http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorSn}/sensorTypeId/{sensorTypeId}/sensorTypeMapping |
+
+\
+&nbsp;
+**Request Header**
+
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| Content-Type | String | 필수 | application/json |
+
+### Response
+
+\
+&nbsp;
+**Response Syntax**
+
+```json
+{
+  "recordNumber": ,
+  "sensorSn": "",
+  "sensorTypeId": 
+}
+```
+
+\
+&nbsp;
+**Response Elements**
+
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+|  |  |  |  |
+
+</details>
+
+<details>
+<summary> <h2>CreateSensorTypeMapping</h2> </summary>
+  
+센서 타입 매핑을 생성합니다.
+
+### Request
+\
+&nbsp;
+**Request Syntax**
+
+```bash
+curl -X POST http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorSn}/sensorTypeId/{sensorTypeId}/sensorTypeMapping \
+  -H "Content-Type: application/json"
 ```
 
 | 메서드 | 요청 URL |
@@ -47,15 +98,9 @@ curl -X POST http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorS
 
 ```json
 {
-  "header": {
-    "resultCode": 0,
-    "resultMessage": "로그인 성공"
-  },
-  "body": {
-    "recordNumber": ,
+  "recordNumber": ,
   "sensorSn": "",
   "sensorTypeId": 
-  }
 }
 ```
 
@@ -65,15 +110,11 @@ curl -X POST http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorS
 
 | 파라미터 | 타입 | 필수여부 | 설명 |
 | --- | --- | --- | --- |
-| header | Object | 필수 | 결과 코드 및 메시지 |
-| body | Object | 필수 | access & refresh token과 유효기간 |
 
 </details>
-
-<details>
-<summary> <h2>Token 재발급</h2> </summary>
+<summary> <h2>ModifySensorTypeMapping</h2> </summary>
   
-기존의 refresh token을 가지고 JWT token(access과 refresh) 재발급합니다.
+센서 타입 매핑을 생성합니다.
 
 ### Request
 \
@@ -81,14 +122,13 @@ curl -X POST http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorS
 **Request Syntax**
 
 ```bash
-curl -X POST http://{SERVER_URL}/api/auth/token/reissue \
-  -H "Authorization: Bearer {API_KEY}" \
+curl -X PUT http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorSn}/sensorTypeId/{sensorTypeId}/sensorTypeMapping \
   -H "Content-Type: application/json"
 ```
 
 | 메서드 | 요청 URL |
 | --- | --- |
-| POST | http://{SERVER_URL}/api/auth/token/reissue |
+| PUT | http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorSn}/sensorTypeId/{sensorTypeId}/sensorTypeMapping |
 
 \
 &nbsp;
@@ -96,7 +136,6 @@ curl -X POST http://{SERVER_URL}/api/auth/token/reissue \
 
 | 파라미터 | 타입 | 필수여부 | 설명 |
 | --- | --- | --- | --- |
-| Authorization | String | 필수 | 인증 키 |
 | Content-Type | String | 필수 | application/json |
 
 ### Response
@@ -107,16 +146,9 @@ curl -X POST http://{SERVER_URL}/api/auth/token/reissue \
 
 ```json
 {
-   "header" : {
-       "resultCode" : 1,
-       "resultMessage" : "토큰 재발급 성공"
-   },
-   "body" : {
-       "accessToken" : "sdjhgfohsadghlhqalhgtlkqiwgfhfksa",
-       "refreshToken" : "ksjhdgokhkjsdgjbsdbgiojkaghiiakegheqaogiaegriabheg",
-       "accessTokenExpireTime" : 3600000,
-       "refreshTokenExpireTime" : 9000000
-   }
+  "recordNumber": ,
+  "sensorSn": "",
+  "sensorTypeId": 
 }
 ```
 
@@ -126,9 +158,49 @@ curl -X POST http://{SERVER_URL}/api/auth/token/reissue \
 
 | 파라미터 | 타입 | 필수여부 | 설명 |
 | --- | --- | --- | --- |
-| header | Object | 필수 | 결과 코드 및 메시지 |
-| body | Object | 필수 | access & refresh token과 유효기간 |
 
 </details>
+<summary> <h2>DeleteSensorTypeMapping</h2> </summary>
+  
+센서 타입 매핑을 생성합니다.
 
+### Request
+\
+&nbsp;
+**Request Syntax**
 
+```bash
+curl -X DELETE http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorSn}/sensorTypeId/{sensorTypeId}/sensorTypeMapping \
+  -H "Content-Type: application/json"
+```
+
+| 메서드 | 요청 URL |
+| --- | --- |
+| DELETE | http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorSn}/sensorTypeId/{sensorTypeId}/sensorTypeMapping |
+
+\
+&nbsp;
+**Request Header**
+
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| Content-Type | String | 필수 | application/json |
+
+### Response
+
+\
+&nbsp;
+**Response Syntax**
+
+```json
+
+```
+
+\
+&nbsp;
+**Response Elements**
+
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+
+</details>
