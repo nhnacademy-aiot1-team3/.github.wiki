@@ -11,7 +11,8 @@
 | 정보 생성 | [사용자 생성](#사용자-생성) | 사용자를 생성합니다. |
 | 정보 조회 | [모든 멤버 조회](#모든-멤버-조회) | 모든 멤버 조회합니다. |
 | 정보 조회 | [roleId, stateId에 맞는 멤버 조회](#roleId,-stateId에-맞는-멤버-조회) | roleId, stateId 에 맞는 멤버 조회합니다. |
-
+| 정보 조회 | [roleId, stateId에 맞는 멤버 조회](#roleId,-stateId에-맞는-멤버-조회) | roleId, stateId 에 맞는 멤버 조회합니다. |
+modifyMember(멤버 권한 변경 - 성공)
 <details>
 <summary><h2>사용자 조회</h2></summary>
 
@@ -191,7 +192,8 @@ curl -X GET http://{SERVER_URL}/api/account/member/list \
 roleId, stateId에 맞는 멤버 조회합니다.
 
 ### Request
-
+\
+&nbsp;
 **Request Syntax**
 
 ```bash
@@ -203,14 +205,16 @@ curl -X GET http://{SERVER_URL}/api/account/member/list?roleId=2&stateId=1 \
 | 메서드 | 요청 URL |
 | --- | --- |
 | GET | http://{SERVER_URL}/api/account/member/list |
-
+\
+&nbsp;
 **Request Header**
 
 | 파라미터 | 타입 | 필수여부 | 설명 |
 | --- | --- | --- | --- |
 | Content-Type | String | 필수 | application/json |
 | Accept | String | 필수 | application/json |
-
+\
+&nbsp;
 **Request Elements**
 
 | 파라미터 | 타입 | 필수여부 | 설명 |
@@ -255,70 +259,51 @@ curl -X GET http://{SERVER_URL}/api/account/member/list?roleId=2&stateId=1 \
 
 </details>
 
-
 <details>
-<summary><h2>modifyMember(멤버 권한 변경 - 성공)</h2></summary>
-멤버 권한 변경 - 성공
+<summary><h2>멤버 권한 변경</h2></summary>
+멤버 권한 변경합니다.
 
-|  | method | path | queryString |
-| --- | --- | --- | --- |
-| 수정 | PUT | /api/account/member/modify/state |  |
-- Request
+### Request
 
 ```bash
-PUT /api/account/member/modify/state HTTP/1.1
-Content-Type: application/json;charset=UTF-8
-Content-Length: 44
-Host: localhost:8080
-
-{ 
-  "memberId" : "test11",
-  "stateId" : 1
-}
+curl -X PUT /api/account/member/modify/state
+ -H "Content-Type": "application/json"
+ -d '{ 
+       "memberId" : "test11",
+       "stateId" : 1
+     }'
 ```
 
-| Path | Type | Description |
-| --- | --- | --- |
-| memberId | String | 멤버 ID |
-| stateId | Number | 상태 ID |
-- Response
+| 메서드 | 요청 URL |
+| --- | --- |
+| PUT | http://{SERVER_URL}/api/account/member/modify/state |
+\
+&nbsp;
+**Request Header**
+
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| Content-Type | String | 필수 | application/json |
+| Accept | String | 필수 | application/json |
+\
+&nbsp;
+**Request Elements**
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| memberId | String | 필수 | 멤버 ID |
+| stateId | Integer | 필수 | 상태 ID |
+
+### Response
+
+**성공 시**
 
 ```bash
 HTTP/1.1 200 OK
 ```
-</details>
 
-<details>
-<summary><h2>modifyMember(멤버 권한 변경 - 실패)</h2></summary>
-
-| 기능 | method | path | queryString |
-| --- | --- | --- | --- |
-| 수정 | PUT | /api/account/member/modify/state |  |
-- Request
+**실패 시**
 
 ```bash
-PUT /api/account/member/modify/state HTTP/1.1
-Content-Type: application/json;charset=UTF-8
-Content-Length: 47
-Host: localhost:8080
-
-{
-  "memberId" : "NOT_FOUND",
-  "stateId" : 1
-}
-```
-
-| Path | Type | Description |
-| --- | --- | --- |
-| memberId | String | 멤버 ID |
-| stateId | Number | 상태 ID |
-- Response
-
-```bash
-HTTP/1.1 404 Not Found
-Content-Type: application/json
-Content-Length: 226
-
 {
   "header" : {
     "resultCode" : 404,
@@ -330,12 +315,4 @@ Content-Length: 226
   }
 }
 ```
-
-| Path | Type | Description |
-| --- | --- | --- |
-| header.resultCode | Number | 결과 코드 |
-| header.resultMessage | String | 결과 메시지 |
-| header.localDateTime | String | 요청 시간 |
-| body.message | String | 실패 메시지 |
-
 </details>
