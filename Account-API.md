@@ -11,8 +11,8 @@
 | 정보 생성 | [사용자 생성](#사용자-생성) | 사용자를 생성합니다. |
 | 정보 조회 | [모든 멤버 조회](#모든-멤버-조회) | 모든 멤버 조회합니다. |
 | 정보 조회 | [roleId, stateId에 맞는 멤버 조회](#roleId,-stateId에-맞는-멤버-조회) | roleId, stateId 에 맞는 멤버 조회합니다. |
-| 정보 조회 | [roleId, stateId에 맞는 멤버 조회](#roleId,-stateId에-맞는-멤버-조회) | roleId, stateId 에 맞는 멤버 조회합니다. |
-modifyMember(멤버 권한 변경 - 성공)
+| 정보 수정 | [멤버 권한 변경](#멤버-권한-변경) | 멤버 권한 변경합니다. |
+
 <details>
 <summary><h2>사용자 조회</h2></summary>
 
