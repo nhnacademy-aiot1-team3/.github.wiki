@@ -6,29 +6,36 @@
 | 구분   | API 명 | 설명 |
 |--------|--------|------|
 | 정보 조회 | [member가 조직에 속해있는가 & 상태가 approve 상태인가 확인](#member가-조직에-속해있는가-&-상태가-approve-상태인가-확인) | member가 조직에 속해있는가 & 상태가 approve 상태인가 확인합니다. |
-| 정보 조회 | [roleId, stateId에 맞는 멤버 조회](#roleId,-stateId에-맞는-멤버-조회) | roleId, stateId 에 맞는 멤버 조회합니다. |
-| 정보 수정 | [멤버 권한 변경](#멤버-권한-변경) | 멤버 권한 변경합니다. |
+| 정보 조회 | [상태 상관 없이 본인이 속한 조직을 제외한 조직 다 들고오기](#상태-상관-없이-본인이-속한-조직을-제외한-조직-다-들고오기) | 상태 상관 없이 본인이 속한 조직을 제외한 조직 다 들고옵니다. |
+| 정보 조회 | [멤버가 속한 조직 리스트 들고오기](#멤버가-속한-조직-리스트-들고오기) | 멤버가 속한 조직 리스트 들고옵니다. |
+| 정보 조회 | [본인이 속한 조직 리스트 들고오기](#본인이-속한-조직-리스트-들고오기) | 본인이 속한 조직 리스트 들고옵니다. |
+| 정보 조회 | [state와 role에 따른 멤버 들고오기](#state와-role에-따른-멤버-들고오기) | state와 role에 따른 멤버 들고옵니다. |
+| 정보 생성 | [조직 - 멤버 매핑 추가](#조직---멤버-매핑-추가) | 조직 - 멤버 매핑 추가합니다. |
+| 정보 수정 | [MemberOrgs의 state 변경](#MemberOrgs의-state-변경) | MemberOrgs의 state 변경합니다. |
+| 정보 삭제 | [조직 멤버 매핑 삭제](#조직-멤버-매핑-삭제) | 조직 멤버 매핑 삭제합니다. |
 
 <details>
 <summary><h2>member가 조직에 속해있는가 & 상태가 approve 상태인가 확인</h2></summary>
 member가 조직에 속해있는가 & 상태가 approve 상태인가 확인합니다.
 
+### Request
 
-| 기능 | method | path | queryString |
-| --- | --- | --- | --- |
-| 조회 | GET | /api/account/organizations/{organizationId}/members/{memberId} |  |
-- Request
-
-```jsx
-GET localhost:8090/api/account/organizations/1/members/owner
-Content-Type: application/json
+```bash
+curl -X GET http://{SERVER_URL}/api/account/organizations/{organizationId}/members/{memberId} \
+ -H "Content-Type": "application/json"
 ```
 
-- Response - 200
+| 메서드 | 요청 URL |
+| --- | --- |
+| GET | http://{SERVER_URL}/api/account/organizations/{organizationId}/members/{memberId} |
 
-200 - member가 organization에 속해있음 & 상태가 approve 상태일 때
+### Response
 
-```jsx
+\
+&nbsp;
+**member가 organization에 속해있음 & 상태가 approve 상태일 때**
+
+```bash
 HTTP/1.1 200 
 Content-Length: 0
 Date: Fri, 10 May 2024 05:05:28 GMT
@@ -36,16 +43,11 @@ Date: Fri, 10 May 2024 05:05:28 GMT
 <Response body is empty>
 ```
 
-- Error Response - 404, 404
+\
+&nbsp;
+**없는 멤버 조회할 때**
 
-404 - 없는 멤버 조회
-
-```jsx
-HTTP/1.1 404 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 08 May 2024 00:24:05 GMT
-
+```json
 {
   "header": {
     "resultCode": 404,
@@ -58,14 +60,11 @@ Date: Wed, 08 May 2024 00:24:05 GMT
 }
 ```
 
-404 - 해당 조직에 멤버가 조회되지 X
+\
+&nbsp;
+**해당 조직에 멤버가 조회되지 않을 때**
 
-```jsx
-HTTP/1.1 404 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 08 May 2024 00:24:57 GMT
-
+```json
 {
   "header": {
     "resultCode": 404,
@@ -77,10 +76,11 @@ Date: Wed, 08 May 2024 00:24:57 GMT
   }
 }
 ```
+\
+&nbsp;
+**member가 organization에 속해있지 않음**
 
-403 - member가 organization에 속해있지 않음
-
-```jsx
+```bash
 HTTP/1.1 403 
 Content-Length: 0
 Date: Fri, 10 May 2024 05:14:38 GMT
@@ -88,11 +88,11 @@ Date: Fri, 10 May 2024 05:14:38 GMT
 <Response body is empty>
 ```
 
-401 - 상태가 wait 상태일 때
+\
+&nbsp;
+**상태가 wait 상태일 때**
 
-```jsx
-GET http://localhost:8090/api/account/organizations/1/members/testId2
-
+```bash
 HTTP/1.1 401 
 Content-Length: 0
 Date: Fri, 10 May 2024 05:14:02 GMT
