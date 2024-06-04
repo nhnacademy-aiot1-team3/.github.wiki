@@ -33,14 +33,14 @@ curl -X GET http://{SERVER_URL}/api/sensor/sensorList?sensorTypeId=2 \
 
 \
 &nbsp;
-**Requset Header**
+**Request Header**
 
 | 파라미터 | 타입 | 필수여수 | 설명 |
 |---|---|---|---|
 | Content-Type | String | 필수 | application/json |
 | X-USER-ID | String | 필수 | {userId} |
 
-###Response
+### Response
 \
 &nbsp;
 **Response Syntax**
@@ -139,6 +139,7 @@ curl -X GET http://{SERVER_URL}/api/sensor/org/{organizationId}/place \
 | 메서드 | 요청 URL |
 |---|---|
 | GET | http://{SERVER_URL}/api/sensor/org/{organizationId}/place |
+
 \
 &nbsp;
 **Request Header**
@@ -178,7 +179,7 @@ curl -X PUT http://{SERVER_URL}/api/sensor/org/{organizationId}/place/{placeId} 
          }'
 ```
 
-|| 메서드 | 요청 URL |
+| 메서드 | 요청 URL |
 | --- | --- |
 | PUT | http://{SERVER_URL}/api/sensor/org/{organizationId}/place/{placeId} |
 
