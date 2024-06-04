@@ -206,42 +206,52 @@ curl -X GET http://{SERVER_URL}/api/account/member/list?roleId=2&stateId=1 \
 
 **Request Header**
 
-| Parameter | Description |
-| --- | --- |
-| roleId | 권한 ID |
-| stateId | 상태 ID |
-- Response
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| Content-Type | String | 필수 | application/json |
+| Accept | String | 필수 | application/json |
+
+**Request Elements**
+
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| roleId | Integer | 필수 | 권한 ID |
+| stateId | Integer | 필수 | 상태 ID |
+
+### Response
 
 ```bash
-HTTP/1.1 200 OK
-Content-Type: application/json
-Content-Length: 338
-
-[ {
+[
+ {
   "number" : 2,
   "lastLoginDateTime" : "2024-05-10T14:03:55.035135",
   "email" : "test2@email.com",
   "id" : "test2",
   "role" : "ROLE_OWNER",
   "state" : "WAIT"
-}, {
+ }, {
   "number" : 5,
   "lastLoginDateTime" : "2024-05-10T14:03:55.035147",
   "email" : "test5@email.com",
   "id" : "test5",
   "role" : "ROLE_OWNER",
   "state" : "WAIT"
-} ]
+ }
+]
 ```
 
-| Path | Type | Description |
-| --- | --- | --- |
-| [].number | Number | 멤버 번호 |
-| [].id | String | 멤버 ID |
-| [].email | String | 멤버 이메일 |
-| [].role | String | 멤버 역할 |
-| [].state | String | 멤버 상태 |
-| [].lastLoginDateTime | String | 마지막 로그인 일시 |
+\
+&nbsp;
+**Response Elements**
+
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| number | Number | 필수 | 멤버 번호 |
+| id | String | 필수 | 멤버 ID |
+| email | String | 필수 | 멤버 이메일 |
+| role | String | 필수 | 멤버 역할 |
+| state | String | 필수 | 멤버 상태 |
+| lastLoginDateTime | String | 필수 | 마지막 로그인 일시 |
 
 </details>
 
