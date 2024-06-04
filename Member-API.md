@@ -168,7 +168,7 @@ curl -X GET http://{SERVER_URL}/api/account/member/list?roleId=2&stateId=1 \
 ### Request
 
 ```bash
-curl -X PUT /api/account/member/modify/state
+curl -X PUT http://{SERVER_URL}/api/account/member/modify/state
  -H "Content-Type": "application/json"
  -d '{ 
        "memberId" : "test11",
