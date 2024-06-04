@@ -175,8 +175,6 @@ curl -X GET http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorSn
 | lastUpdateDate | LocalDateTime | 필수 X | 마지막 업데이트 날짜 |
 | deviceSn | String | 필수 | 디바이스 시리얼 넘버 |
 
-</details>
-
 ### Error
 
 \
