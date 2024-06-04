@@ -17,16 +17,16 @@ Accept: application/json
 HTTP/1.1 200
 
 {
-	"functionId": ,
-	"functionName": ,
-	"deviceSn": "",
-	"value": [
-			{
-				"valueConfigNumber": ,
-				"firstEntry": "",			
-				"secondEntry": ""
-			}
-	]
+  "functionId": ,
+  "functionName": ,
+  "deviceSn": "",
+  "value": [
+    {
+      "valueConfigNumber": ,
+      "firstEntry": "",			
+      "secondEntry": ""
+    }
+  ]
 }
 ```
 
