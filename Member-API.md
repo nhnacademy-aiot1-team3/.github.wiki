@@ -187,7 +187,6 @@ curl -X PUT http://{SERVER_URL}/api/account/member/modify/state
 | 파라미터 | 타입 | 필수여부 | 설명 |
 | --- | --- | --- | --- |
 | Content-Type | String | 필수 | application/json |
-| Accept | String | 필수 | application/json |
 
 \
 &nbsp;
