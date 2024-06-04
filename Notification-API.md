@@ -6,11 +6,11 @@ Notification에 관한 기능 제공
 
 | 구분   | API 명 | 설명 |
 |--------|--------|------|
-| 일반 설정 생성 | [CreateGeneralConfig](#CreateGeneralConfig) | 일반 설정을 생성합니다. |
-| 일반 설정 수정 | [GetGeneralConfig](#GetGeneralConfig) | 일반 설정을 조회합니다. |
-| 일반 설정 수정 | [ModifyGeneralConfig](#ModifyGeneralConfig) | 일반 설정을 수정합니다. |
-| 일반 설정 수정 | [DeleteGeneralConfig](#DeleteGeneralConfig) | 일반 설정을 삭제합니다. |
-| 일반 설정 수정 | [GetGeneralConfigrByOrganizationId](#GetGeneralConfigrByOrganizationId) | 특정 조직의 일반 설정 목록을 조회합니다. |
+| 일반 설정 생성 | [GetNotifications](#GetNotifications) | 모든 공지사항을 조회합니다. |
+| 일반 설정 수정 | [GetNotification](#GetNotification) | 특정 공지사항을 조회합니다. |
+| 일반 설정 수정 | [PostNotification](#PostNotification) | 공지사항을 추가합니다. |
+| 일반 설정 수정 | [PutNotification](#PutNotification) | 공지사항을 수정합니다. |
+| 일반 설정 수정 | [DeleteNotification](#DeleteNotification) | 공지사항을 삭제합니다. |
 
 <details>
 <summary> <h2>GetNotifications</h2> </summary>
