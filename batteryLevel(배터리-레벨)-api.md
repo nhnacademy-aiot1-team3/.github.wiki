@@ -1,24 +1,50 @@
-- batteryLevel(배터리 레벨) - api
-- getBatteryLevels (sensor들의 battery level 조회)
+# BatteryLevel API
 
+BatteryLevel에 관한 기능 제공
+\
+&nbsp;
 
-| 기능 | method | path | queryString |
-| --- | --- | --- | --- |
-| 조회 | GET | /api/sensor/battery-levels/fields/{fieldType}/branches/{branchName}/endpoint/battery_level |  |
-- Request
+| 구분   | API 명 | 설명 |
+|--------|--------|------|
+| 일반 설정 생성 | [getBatteryLevels](#getBatteryLevels) | sensor들의 battery Level을 조회합니다. |
 
-```jsx
-GET /api/sensor/battery-levels/fields/value/branches/nhnacademy/endpoint/battery_level
-Content-Type: application/json;charset=UTF-8
-Accept: application/json
+<details>
+<summary> <h2>getBatteryLevels</h2> </summary>
+
+sensor들의 battery Level을 조회합니다.
+
+### Request
+\
+&nbsp;
+**Request Syntax**
+
+```bash
+curl -X GET http://{SERVER_URL}
+/api/sensor/battery-levels/fields/{fieldType}/branches/{branchName}/endpoint/battery_level\
+  -H "Authorization: Bearer {API_KEY}" \
+  -H "Content-Type: application/json"
 ```
 
-- Response body - 200
+| 메서드 | 요청 URL |
+| --- | --- |
+| GET | http://{SERVER_URL}/api/sensor/battery-levels/fields/{fieldType}/branches/{branchName}/endpoint/battery_level |
 
-```jsx
-HTTP/1.1 200 OK
-Content-Type: application/json
+\
+&nbsp;
+**Request Header**
 
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| Content-Type | String | 필수 | application/json |
+| Authorization | String | 필수 | 인증 키 |
+
+### Response
+
+\
+&nbsp;
+**Response Syntax**
+
+```json
 {
   "data": [
    {
@@ -28,9 +54,17 @@ Content-Type: application/json
      "branch": "nhnacademy",
      "topic": "data/s/databo3/b/nhnacademy/p/office/d/24e124141d181415/e/battery_level",
      "value": 68
-    }
+  }
   ]
 }
 ```
 
-- Error Response → X
+\
+&nbsp;
+**Response Elements**
+
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| data | Object | 필수 | time, place, device, brach, topic, value의 값을 알려주는 object List |
+
+</details>
