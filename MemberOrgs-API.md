@@ -1,5 +1,17 @@
-- MemberOrgs(조직 멤버 맵핑) - api
-- booleanMemberOrgs (member가 조직에 속해있는가 & 상태가 approve 상태인가 확인)
+# MemberOrgs
+- 조직 멤버 맵핑 담당하는 API입니다.
+\
+&nbsp;
+
+| 구분   | API 명 | 설명 |
+|--------|--------|------|
+| 정보 조회 | [member가 조직에 속해있는가 & 상태가 approve 상태인가 확인](#member가-조직에-속해있는가-&-상태가-approve-상태인가-확인) | member가 조직에 속해있는가 & 상태가 approve 상태인가 확인합니다. |
+| 정보 조회 | [roleId, stateId에 맞는 멤버 조회](#roleId,-stateId에-맞는-멤버-조회) | roleId, stateId 에 맞는 멤버 조회합니다. |
+| 정보 수정 | [멤버 권한 변경](#멤버-권한-변경) | 멤버 권한 변경합니다. |
+
+<details>
+<summary><h2>member가 조직에 속해있는가 & 상태가 approve 상태인가 확인</h2></summary>
+member가 조직에 속해있는가 & 상태가 approve 상태인가 확인합니다.
 
 
 | 기능 | method | path | queryString |
@@ -87,8 +99,11 @@ Date: Fri, 10 May 2024 05:14:02 GMT
 
 <Response body is empty>
 ```
+</details>
 
-- getOrganizationsWithoutMember (상태 상관 없이 본인이 속한 조직을 제외한 조직 다 들고오기)
+<details>
+<summary><h2>상태 상관 없이 본인이 속한 조직을 제외한 조직 다 들고오기</h2></summary>
+상태 상관 없이 본인이 속한 조직을 제외한 조직 다 들고옵니다.
 
 
 | 기능 | method | path | queryString |
@@ -167,8 +182,11 @@ Date: Wed, 08 May 2024 02:28:59 GMT
   }
 }
 ```
+</details>
 
-- getOrganizationsByMember (멤버가 속한 조직 리스트 들고오기)
+<details>
+<summary><h2>멤버가 속한 조직 리스트 들고오기</h2></summary>
+멤버가 속한 조직 리스트 들고옵니다.
 
 
 | 기능 | method | path | queryString |
@@ -235,8 +253,11 @@ Date: Wed, 08 May 2024 02:28:59 GMT
   }
 }
 ```
+</details>
 
-- getOrganizationsByMe (본인이 속한 조직 리스트 들고오기)
+<details>
+<summary><h2>본인이 속한 조직 리스트 들고오기</h2></summary>
+본인이 속한 조직 리스트 들고옵니다.
 
 
 | 기능 | method | path | queryString |
@@ -302,7 +323,12 @@ Date: Wed, 08 May 2024 02:28:59 GMT
   "body": {
     "message": "조회한 멤버가 없습니다.
 
-- getMemberByState(state와 role에 따른 멤버 들고오기)
+```
+</details>
+
+<details>
+<summary><h2>state와 role에 따른 멤버 들고오기</h2></summary>
+state와 role에 따른 멤버 들고옵니다.
 
 
 | 기능 | method | path | queryString |
@@ -370,9 +396,11 @@ Date: Wed, 08 May 2024 05:22:32 GMT
   }
 }
 ```
+</details>
 
-
-- postMemberOrgs (조직 - 멤버 매핑 추가)
+<details>
+<summary><h2>조직 - 멤버 매핑 추가</h2></summary>
+조직 - 멤버 매핑 추가합니다.
 
 
 | 기능 | method | path | queryString |
@@ -462,9 +490,11 @@ Date: Wed, 08 May 2024 06:54:56 GMT
   }
 }
 ```
+</details>
 
-
-- putState(MemberOrgs의 state 변경)
+<details>
+<summary><h2>MemberOrgs의 state 변경</h2></summary>
+MemberOrgs의 state 변경합니다.
 
 
 |  | method | path | queryString |
@@ -553,8 +583,11 @@ Date: Wed, 08 May 2024 07:06:41 GMT
   }
 }
 ```
+</details>
 
-- deleteOrganization (조직 멤버 매핑 삭제)
+<details>
+<summary><h2>조직 멤버 매핑 삭제</h2></summary>
+조직 멤버 매핑 삭제합니다.
 
 
 | 기능 | method | path | queryString |
@@ -644,3 +677,4 @@ Date: Wed, 08 May 2024 07:25:19 GMT
   }
 }
 ```
+</details>
