@@ -277,6 +277,7 @@ curl -X PUT /api/account/member/modify/state
 | 메서드 | 요청 URL |
 | --- | --- |
 | PUT | http://{SERVER_URL}/api/account/member/modify/state |
+
 \
 &nbsp;
 **Request Header**
@@ -285,6 +286,7 @@ curl -X PUT /api/account/member/modify/state
 | --- | --- | --- | --- |
 | Content-Type | String | 필수 | application/json |
 | Accept | String | 필수 | application/json |
+
 \
 &nbsp;
 **Request Elements**
@@ -294,13 +296,15 @@ curl -X PUT /api/account/member/modify/state
 | stateId | Integer | 필수 | 상태 ID |
 
 ### Response
-
+\
+&nbsp;
 **성공 시**
 
 ```bash
 HTTP/1.1 200 OK
 ```
-
+\
+&nbsp;
 **실패 시**
 
 ```bash
@@ -315,4 +319,5 @@ HTTP/1.1 200 OK
   }
 }
 ```
+
 </details>
