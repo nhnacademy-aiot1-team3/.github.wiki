@@ -112,6 +112,7 @@ curl -X POST http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorS
 | --- | --- | --- | --- |
 
 </details>
+<details>
 <summary> <h2>ModifySensorTypeMapping</h2> </summary>
   
 센서 타입 매핑을 생성합니다.
@@ -160,6 +161,7 @@ curl -X PUT http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorSn
 | --- | --- | --- | --- |
 
 </details>
+<details>
 <summary> <h2>DeleteSensorTypeMapping</h2> </summary>
   
 센서 타입 매핑을 생성합니다.
