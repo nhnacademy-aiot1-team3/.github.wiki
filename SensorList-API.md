@@ -30,6 +30,7 @@ curl -X GET http://{SERVER_URL}/api/sensor/sensorList?sensorTypeId=2 \
 | 메서드 | 요청 URL |
 |----|-----|
 | GET | /api/sensor/sensorList | sensorTypeId=(Integer) |
+
 \
 &nbsp;
 **Requset Header**
