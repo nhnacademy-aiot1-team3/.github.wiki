@@ -1,13 +1,16 @@
 # Sensor API
 
-~~~~
+generalConfig에 관한 기능 제공
 \
 &nbsp;
 
 | 구분   | API 명 | 설명 |
 |--------|--------|------|
-| 일반 설정 조회 | [CreateGeneralConfig](#CreateGeneralConfig) | 일반 설정을 생성합니다. |
-| 일반 설정 생성 | [Token 재발급](#token-재발급) | 기존의 refresh token을 가지고 JWT token(access과 refresh) 재발급합니다. |
+| 일반 설정 생성 | [CreateGeneralConfig](#CreateGeneralConfig) | 일반 설정을 생성합니다. |
+| 일반 설정 수정 | [GetGeneralConfig](#GetGeneralConfig) | 일반 설정을 조회합니다. |
+| 일반 설정 수정 | [ModifyGeneralConfig](#ModifyGeneralConfig) | 일반 설정을 수정합니다. |
+| 일반 설정 수정 | [DeleteGeneralConfig](#DeleteGeneralConfig) | 일반 설정을 삭제합니다. |
+| 일반 설정 수정 | [GetGeneralConfigrByOrganizationId](#GetGeneralConfigrByOrganizationId) | 특정 조직의 일반 설정 목록을 조회합니다. |
 
 <details>
 <summary> <h2>CreateGeneralConfig</h2> </summary>
