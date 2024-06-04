@@ -1,4 +1,4 @@
-# Sensor API
+# CONFIG API
 
 Config에 관한 기능 제공
 \
