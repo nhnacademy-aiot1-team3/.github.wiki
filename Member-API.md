@@ -71,6 +71,7 @@ curl -X GET http://{SERVER_URL}/api/account/member/list \
  }
 ]
 ```
+
 \
 &nbsp;
 **Response Elements**
@@ -104,6 +105,7 @@ curl -X GET http://{SERVER_URL}/api/account/member/list?roleId=2&stateId=1 \
 | 메서드 | 요청 URL |
 | --- | --- |
 | GET | http://{SERVER_URL}/api/account/member/list |
+
 \
 &nbsp;
 **Request Header**
@@ -112,6 +114,7 @@ curl -X GET http://{SERVER_URL}/api/account/member/list?roleId=2&stateId=1 \
 | --- | --- | --- | --- |
 | Content-Type | String | 필수 | application/json |
 | Accept | String | 필수 | application/json |
+
 \
 &nbsp;
 **Request Elements**
