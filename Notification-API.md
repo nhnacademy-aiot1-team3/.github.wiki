@@ -1,24 +1,51 @@
-- notification(공지사항)
-- GetNotifications (모든 공지사항 들고오기)
+# Notification API
 
+Notification에 관한 기능 제공
+\
+&nbsp;
 
-| 기능 | method | path | queryString |
-| --- | --- | --- | --- |
-| 생성 | GET | /api/account/notifications/{notificationId} | ?id=123&pw=1234 |
-- Request
+| 구분   | API 명 | 설명 |
+|--------|--------|------|
+| 일반 설정 생성 | [CreateGeneralConfig](#CreateGeneralConfig) | 일반 설정을 생성합니다. |
+| 일반 설정 수정 | [GetGeneralConfig](#GetGeneralConfig) | 일반 설정을 조회합니다. |
+| 일반 설정 수정 | [ModifyGeneralConfig](#ModifyGeneralConfig) | 일반 설정을 수정합니다. |
+| 일반 설정 수정 | [DeleteGeneralConfig](#DeleteGeneralConfig) | 일반 설정을 삭제합니다. |
+| 일반 설정 수정 | [GetGeneralConfigrByOrganizationId](#GetGeneralConfigrByOrganizationId) | 특정 조직의 일반 설정 목록을 조회합니다. |
 
-```jsx
-GET localhost:8090/api/account/notifications
+<details>
+<summary> <h2>GetNotifications</h2> </summary>
+
+모든 공지사항을 조회합니다.
+
+### Request
+\
+&nbsp;
+**Request Syntax**
+
+```bash
+curl -X GET http://{SERVER_URL}/api/account/notifications \
+  -H "Content-Type: application/json"
 ```
 
-- Response body - 200
+| 메서드 | 요청 URL |
+| --- | --- |
+| GET | http://{SERVER_URL}/api/account/notifications |
 
-```jsx
-HTTP/1.1 200 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Mon, 13 May 2024 01:37:24 GMT
+\
+&nbsp;
+**Request Header**
 
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| Content-Type | String | 필수 | application/json |
+
+### Response
+
+\
+&nbsp;
+**Response Syntax**
+
+```json
 [
   {
     "notificationId": 2,
@@ -45,50 +72,84 @@ Date: Mon, 13 May 2024 01:37:24 GMT
     "date": "2024-05-13T10:36:49"
   }
 ]
-
 ```
 
-- Error Response → X
+\
+&nbsp;
+**Response Elements**
 
-- GetNotification (특정 공지사항 들고오기)
-
-
-| 기능 | method | path | queryString |
+| 파라미터 | 타입 | 필수여부 | 설명 |
 | --- | --- | --- | --- |
-| 생성 | GET | /api/account/notifications/{notificationId} |  |
-- Request
+| notificationId | Long | 필수 | 공지사항 아이디 |
+| title | Long | 필수 | 제목 |
+| author | LocalDateTime | 필수 | 작성자 |
+| date | LocalDateTime | 필수 | 작성 날짜 |
 
-```jsx
-GET localhost:8090/api/account/notifications/1
+</details>
+
+<details>
+<summary> <h2>GetNotification</h2> </summary>
+
+특정 공지사항을 조회합니다.
+
+### Request
+\
+&nbsp;
+**Request Syntax**
+
+```bash
+curl -X GET http://{SERVER_URL}/api/account/notifications/{notificationId} \
+  -H "Content-Type: application/json"
 ```
 
-- Response body - 200
+| 메서드 | 요청 URL |
+| --- | --- |
+| GET | http://{SERVER_URL}/api/account/notifications/{notificationId} |
 
-```jsx
-HTTP/1.1 200 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Mon, 13 May 2024 01:40:21 GMT
+\
+&nbsp;
+**Request Header**
 
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| Content-Type | String | 필수 | application/json |
+
+### Response
+
+\
+&nbsp;
+**Response Syntax**
+
+```json
 {
   "notificationId": 3,
   "title": "ㅇㅇㅇㅇ",
   "contents": null,
   "date": "2024-05-13T10:34:39",
-  "memberId": "admin",
-  "file": null
+  "memberId": "admin"
 }
 ```
 
-- Error Response -  404
+\
+&nbsp;
+**Response Elements**
 
-없는 공지사항 - 404
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| notificationId | Long | 필수 | 공지사항 아이디 |
+| title | Long | 필수 | 제목 |
+| contents | String | 필수 X | 내용 |
+| date | LocalDateTime | 필수 | 작성 날짜 |
+| memberId | String | 필수 | 작성자 아이디 |
 
-```jsx
+### Error
+
+\
+&nbsp;
+**Error Syntax**
+
+```json
 HTTP/1.1 404 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Mon, 13 May 2024 01:41:50 GMT
 
 {
   "header": {
@@ -102,106 +163,148 @@ Date: Mon, 13 May 2024 01:41:50 GMT
 }
 ```
 
-- PostNotification (공지사항 추가)
+</details>
 
+<details>
+<summary> <h2>PostNotification</h2> </summary>
+공지사항을 추가합니다.
 
-| 기능 | method | path | queryString |
-| --- | --- | --- | --- |
-| 생성 | POST | /api/account/notifications |  |
-- Request
-
-```jsx
-POST localhost:8090/api/account/notifications
-Content-Type: application/json
-Accept: application/json
-X-USER-ID: admin
-
-{
-  "title": "ㅇㅇㅇㅇ",
-  "content": "DDDDD",
-  "file": null
-}
+### Request
+\
+&nbsp;
+**Request Syntax**
+```bash
+curl -X POST http://{SERVER_URL}/api/account/notifications\
+  -H "Authorization: Bearer {API_KEY}" \
+  -H "Content-Type: application/json"
+  -d '{
+        "title": "title",
+        "content": "content"
+      }'
 ```
 
-- Response body - 200
+| 메서드 | 요청 URL |
+| --- | --- |
+| POST | http://{SERVER_URL}/api/account/notifications |
 
-```jsx
-HTTP/1.1 201 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Mon, 13 May 2024 01:34:38 GMT
+\
+&nbsp;
+**Request Header**
 
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| Authorization | String | 필수 | 인증 키 |
+| Content-Type | String | 필수 | application/json |
+| title | String | 필수 | 제목 |
+| content | String | 필수 X | 내용물 |
+
+### Response
+
+\
+&nbsp;
+**Response Syntax**
+
+```json
 {
   "message": "success"
 }
 ```
 
-- Error Response - 404
+\
+&nbsp;
+**Response Elements**
 
-404 - 없는 멤버
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| message | Long | 필수 | 성공하면 success를 띄워줌 |
 
-```jsx
-HTTP/1.1 404 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Mon, 13 May 2024 01:33:16 GMT
+### Error
+
+\
+&nbsp;
+**Error Syntax**
+
+```json
+HTTP/1.1 400 
 
 {
   "header": {
-    "resultCode": 404,
-    "resultMessage": "조회한 멤버가 없습니다.",
-    "localDateTime": "2024-05-13T10:33:16.970889477"
+    "resultCode": 102,
+    "resultMessage": "존재하지 않습니다."
   },
   "body": {
-    "message": "조회한 멤버가 없습니다."
+    "message": null
   }
 }
+
 ```
 
+</details>
+<details>
+<summary> <h2>PutNotification</h2> </summary>
 
-- PutNotification (기존 공지사항 수정)
+공지사항을 수정합니다.
 
+### Request
+\
+&nbsp;
+**Request Syntax**
 
-| 기능 | method | path | queryString |
+```bash
+curl -X PUT http://{SERVER_URL}/api/account/notifications/{notificationId}\
+  -H "Authorization: Bearer {API_KEY}" \
+  -H "Content-Type: application/json"
+  -d'{
+       "title": "title",
+       "contents": "contents"
+     }'
+```
+
+| 메서드 | 요청 URL |
+| --- | --- |
+| PUT | http://{SERVER_URL}/api/account/notifications/{notificationId} |
+
+\
+&nbsp;
+**Request Header**
+
+| 파라미터 | 타입 | 필수여부 | 설명 |
 | --- | --- | --- | --- |
-| 생성 | PUT | /api/account/notifications/{notificationId} |  |
-- Request
+| Authorization | String | 필수 | 인증 키 |
+| Content-Type | String | 필수 | application/json |
+| title | String | 필수 | 제목 |
+| content | String | 필수 X | 내용물 |
 
-```jsx
-PUT localhost:8090/api/account/notifications/2
-Content-Type: application/json
-Accept: application/json
-X-USER-ID: admin
 
-{
-  "title": "",
-  "content": "",
-  "file": null
-}
-```
+### Response
 
-- Response body - 200
+\
+&nbsp;
+**Response Syntax**
 
-```jsx
-HTTP/1.1 200 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Mon, 13 May 2024 01:49:02 GMT
-
+```json
 {
   "message": "success"
 }
 ```
 
-- Error Response - 404, 404
+\
+&nbsp;
+**Response Elements**
 
-404 - 없는 공지사항
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| message | Long | 필수 | 성공하면 success를 띄워줌 |
 
-```jsx
+
+### Error
+
+\
+&nbsp;
+**Error Syntax**
+
+```json
 HTTP/1.1 404 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Mon, 13 May 2024 01:46:15 GMT
 
 {
   "header": {
@@ -213,15 +316,9 @@ Date: Mon, 13 May 2024 01:46:15 GMT
     "message": "조회한 공지사항을 찾을 수 없습니다"
   }
 }
-```
 
-404 - 없는 멤버
-
-```jsx
+____________________________
 HTTP/1.1 404 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Mon, 13 May 2024 01:46:57 GMT
 
 {
   "header": {
@@ -235,42 +332,61 @@ Date: Mon, 13 May 2024 01:46:57 GMT
 }
 ```
 
+</details>
 
-- DeleteNotification(공지사항 삭제)
+<details>
+<summary> <h2>DeleteNotification</h2> </summary>
 
+공지사항을 삭제합니다.
 
-| 기능 | method | path | queryString |
-| --- | --- | --- | --- |
-| 생성 | DELETE | /api/account/notifications/{notificationId} |  |
-- Request
+### Request
+\
+&nbsp;
+**Request Syntax**
 
-```jsx
-DELETE localhost:8090/api/account/notifications/1
+```bash
+curl -X DELETE http://{SERVER_URL}/api/account/notifications/{notificationId} \
+  -H "Content-Type: application/json"
 ```
 
-- Response body - 200
+| 메서드 | 요청 URL |
+| --- | --- |
+| DELETE | http://{SERVER_URL}/api/account/notifications/{notificationId} |
 
-```jsx
-HTTP/1.1 200 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Mon, 13 May 2024 01:53:58 GMT
+\
+&nbsp;
+**Request Header**
 
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| Content-Type | String | 필수 | application/json |
+### Response
+
+\
+&nbsp;
+**Response Syntax**
+
+```json
 {
   "message": "success"
 }
 ```
 
-- Error Response - 404
+\
+&nbsp;
+**Response Elements**
 
-404 - 없는 공지사항
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| message | Long | 필수 | 성공하면 success를 띄워줌 |
 
-```jsx
-HTTP/1.1 404 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Mon, 13 May 2024 01:53:10 GMT
+### Error
 
+\
+&nbsp;
+**Error Syntax**
+
+```json
 {
   "header": {
     "resultCode": 404,
@@ -282,3 +398,5 @@ Date: Mon, 13 May 2024 01:53:10 GMT
   }
 }
 ```
+
+</details>
