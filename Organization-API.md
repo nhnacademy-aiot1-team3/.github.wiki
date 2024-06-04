@@ -1,26 +1,47 @@
-- organization(조직) - api
-- getAllOrganizations (모든 조직 조회)
+# Organization API
 
+- 조직 관리 기능을 가진 API입니다.
+\
+&nbsp;
 
-| 기능 | method | path | queryString |
-| --- | --- | --- | --- |
-| 조회 | GET | /api/account/organizations |  |
-- Request
+| 구분   | API 명 | 설명 |
+|--------|--------|------|
+| 정보 조회 | [모든 조직 조회](#모든-조직-조회) | 모든 조직 조회합니다. |
+| 정보 조회 | [roleId, stateId에 맞는 멤버 조회](#roleId,-stateId에-맞는-멤버-조회) | roleId, stateId 에 맞는 멤버 조회합니다. |
+| 정보 수정 | [멤버 권한 변경](#멤버-권한-변경) | 멤버 권한 변경합니다. |
 
-```jsx
-GET localhost:8090/api/account/organizations
-Content-Type: application/json
-Accept: application/json
+<details>
+<summary><h2>모든 조직 조회</h2></summary>
+모든 조직 조회합니다.
+
+### Request
+
+\
+&nbsp;
+**Request Syntax**
+
+```bash
+curl -X GET http://{SERVER_URL}/api/account/organizations \
+ -H "Content-Type": "application/json"
+ -H "Accept": "application/json"
 ```
 
-- Response body - 200
+| 메서드 | 요청 URL |
+| --- | --- |
+| GET | /api/account/organizations |
 
-```jsx
-HTTP/1.1 200 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 01 May 2024 09:42:18 GMT
+\
+&nbsp;
+**Request Header**
 
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| Content-Type | String | 필수 | application/json |
+| Accept | String | 필수 | application/json |
+
+### Response
+
+```json
 [
   {
     "organizationId": 1,
@@ -48,8 +69,7 @@ Date: Wed, 01 May 2024 09:42:18 GMT
   }
 ]
 ```
-
-- Error Response - X
+</details>
 
 - getOrganizations (원하는 조직 한개 조회)
 
