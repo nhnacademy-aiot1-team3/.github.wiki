@@ -1,218 +1,139 @@
-- CreateSensorTypeMapping (센서 타입 매핑 생성)
+# SensorTypeMapping API
 
+센서와 센서타입의 매핑에 관한 테이블의 관리에 대한 api입니다.
+\
+&nbsp;
 
-| 기능 | method | path | queryString |
+| 구분   | API 명 | 설명 |
+|--------|--------|------|
+| 매핑 조회 | [GetSensorTypeMapping](#getSensorTypeMapping) | 사용자를 로그인시킵니다. |
+| 매핑 생성 | [Token 재발급](#token-재발급) | 기존의 refresh token을 가지고 JWT token(access과 refresh) 재발급합니다. |
+| 매핑 수정 | [Login](#login) | 사용자를 로그인시킵니다. |
+| 매핑 삭제 | [Token 재발급](#token-재발급) | 기존의 refresh token을 가지고 JWT token(access과 refresh) 재발급합니다. |
+| 매핑 리스트 조회 | [Login](#login) | 사용자를 로그인시킵니다. |
+
+<details>
+<summary> <h2>GetSensorTypeMapping</h2> </summary>
+
+사용자를 로그인시킵니다.
+
+### Request
+\
+&nbsp;
+**Request Syntax**
+
+```bash
+curl -X POST http://{SERVER_URL}/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{ 
+      	"id": "shane",
+        "password": "shaneiscool"
+      }'
+```
+
+| 메서드 | 요청 URL |
+| --- | --- |
+| POST | http://{SERVER_URL}/api/auth/login |
+
+\
+&nbsp;
+**Request Header**
+
+| 파라미터 | 타입 | 필수여부 | 설명 |
 | --- | --- | --- | --- |
-| 생성 | POST | /api/sensor/org/{organizationId}/sensor/{sensorSn}/sensorTypeId/{sensorTypeId}/sensorTypeMapping |  |
-- Request
+| Content-Type | String | 필수 | application/json |
 
-```jsx
-POST http://localhost:8080/api/sensor/org/1/sensorTypeMapping?sensorSn=hum02&sensorTypeId=2
-Content-Type: application/json
-```
+### Response
 
-- Response  - 201
+\
+&nbsp;
+**Response Syntax**
 
-```jsx
-HTTP/1.1 201 
-Content-Type: application/json
-
-{
-  "recordNumber": ,
-  "sensorSn": "",
-  "sensorTypeId": 
-}
-```
-
-- Error Response - 400
-
-```jsx
-HTTP/1.1 400 
-
+```json
 {
   "header": {
-    "resultCode": 101,
-    "resultMessage": "이미 존재합니다."
+    "resultCode": 0,
+    "resultMessage": "로그인 성공"
   },
   "body": {
-    "message": null
-  }
-}
-
-_____________________________________________
-
-HTTP/1.1 400 
-
-{
-  "header": {
-    "resultCode": 102,
-    "resultMessage": "존재하지 않습니다."
-  },
-  "body": {
-    "message": null
+    "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhY2Nlc3MtdG9rZW4iLCJtZW1iZXJJZCI6ImFkbWluIiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfQURNSU4ifSx7ImF1dGhvcml0eSI6IlJPTEVfQURNSU4xIn1dLCJpYXQiOjE3MTE5NTU3NjQsImV4cCI6MTcxMTk1OTM2NH0.EFT85SJAxdfHVXxDzQh0_8gecrQcavBVLrpHkdzhsQY",
+    "refreshToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJyZWZyZXNoLXRva2VuIiwibWVtYmVySWQiOiJhZG1pbiIsInJvbGVzIjpbeyJhdXRob3JpdHkiOiJST0xFX0FETUlOIn0seyJhdXRob3JpdHkiOiJST0xFX0FETUlOMSJ9XSwiaWF0IjoxNzExOTU1NzY0LCJleHAiOjE3MTIwNDIxNjR9.btUcpIYDzdzjSiBvXVDeF6bPdH27KKG5y_yHmkeS_e0",
+    "accessTokenExpireTime": 1711959365284,
+    "refreshTokenExpireTime": 1712042165284
   }
 }
 ```
 
-- GetSensorTypeMapping (센서 타입 매핑 조회)
+\
+&nbsp;
+**Response Elements**
 
-
-| 기능 | method | path | queryString |
+| 파라미터 | 타입 | 필수여부 | 설명 |
 | --- | --- | --- | --- |
-| 생성 | GET | /api/sensor/org/{organizationId}/sensor/{sensorSn}/sensorTypeId/{sensorTypeId}/sensorTypeMapping |  |
-- Request
+| header | Object | 필수 | 결과 코드 및 메시지 |
+| body | Object | 필수 | access & refresh token과 유효기간 |
 
-```jsx
-GET http://localhost:8080/api/sensor/org/1/sensor/hum02/sensorTypeId/2/sensorTypeMapping
-Content-Type: application/json
+</details>
+
+<details>
+<summary> <h2>Token 재발급</h2> </summary>
+  
+기존의 refresh token을 가지고 JWT token(access과 refresh) 재발급합니다.
+
+### Request
+\
+&nbsp;
+**Request Syntax**
+
+```bash
+curl -X POST http://{SERVER_URL}/api/auth/token/reissue \
+  -H "Authorization: Bearer {API_KEY}" \
+  -H "Content-Type: application/json"
 ```
 
-- Response  - 200
+| 메서드 | 요청 URL |
+| --- | --- |
+| POST | http://{SERVER_URL}/api/auth/token/reissue |
 
-```jsx
-HTTP/1.1 200
+\
+&nbsp;
+**Request Header**
 
-{
-  "recordNumber": ,
-  "sensorSn": "",
-  "sensorTypeId": 
-}
-
-```
-
-- Error Response - 400
-
-```jsx
-HTTP/1.1 400 
-
-{
-  "header": {
-    "resultCode": 102,
-    "resultMessage": "존재하지 않습니다."
-  },
-  "body": {
-    "message": null
-  }
-}
-```
-
-- ModifySensorTypeMapping (센서 타입 매핑 수정)
-
-
-| 기능 | method | path | queryString |
+| 파라미터 | 타입 | 필수여부 | 설명 |
 | --- | --- | --- | --- |
-| 생성 | PUT | /api/sensor/org/{organizationId}/sensor/{sensorSn}/sensorTypeId/{sensorTypeId}/sensorTypeMapping |  |
-- Request
+| Authorization | String | 필수 | 인증 키 |
+| Content-Type | String | 필수 | application/json |
 
-```jsx
-PUT http://localhost:8080/api/sensor/org/1/sensor/hum02/sensorTypeId/2/sensorTypeMapping
-Content-Type: application/json
-```
+### Response
 
-- Response  - 200
+\
+&nbsp;
+**Response Syntax**
 
-```jsx
-HTTP/1.1 200
-
+```json
 {
-  "recordNumber": 2,
-  "sensorSn": "hum02",
-  "sensorTypeId": 2
+   "header" : {
+       "resultCode" : 1,
+       "resultMessage" : "토큰 재발급 성공"
+   },
+   "body" : {
+       "accessToken" : "sdjhgfohsadghlhqalhgtlkqiwgfhfksa",
+       "refreshToken" : "ksjhdgokhkjsdgjbsdbgiojkaghiiakegheqaogiaegriabheg",
+       "accessTokenExpireTime" : 3600000,
+       "refreshTokenExpireTime" : 9000000
+   }
 }
 ```
 
-- Error Response - 400
+\
+&nbsp;
+**Response Elements**
 
-```jsx
-HTTP/1.1 400 
-
-{
-  "header": {
-    "resultCode": 102,
-    "resultMessage": "존재하지 않습니다."
-  },
-  "body": {
-    "message": null
-  }
-}
-```
-
-- DeleteSensorTypeMapping (센서 타입 매핑 삭제)
-
-
-| 기능 | method | path | queryString |
+| 파라미터 | 타입 | 필수여부 | 설명 |
 | --- | --- | --- | --- |
-| 생성 | DELETE | /api/sensor/org/{organizationId}/sensor/{sensorSn}/sensorTypeId/{sensorTypeId}/sensorTypeMapping |  |
-- Request
+| header | Object | 필수 | 결과 코드 및 메시지 |
+| body | Object | 필수 | access & refresh token과 유효기간 |
 
-```jsx
-DELETE http://localhost:8080/api/sensor/org/1/sensor/hum02/sensorTypeId/2/sensorTypeMapping
-Content-Type: application/json
-```
-
-- Response  - 200
-
-```jsx
-HTTP/1.1 200
-```
-
-- Error Response - 400
-
-```jsx
-HTTP/1.1 400 
-
-{
-  "header": {
-    "resultCode": 102,
-    "resultMessage": "존재하지 않습니다."
-  },
-  "body": {
-    "message": null
-  }
-}
-```
-
-- GetSensorTypeMappingList (센서 타입 매핑 리스트 조회)
-
-
-| 기능 | method | path | queryString |
-| --- | --- | --- | --- |
-| 생성 | GET | /api/sensor/org/{organizationId}/sensorTypeMapping |  |
-- Request
-
-```jsx
-GET http://localhost:8080/api/sensor/org/29/sensorTypeMapping
-Content-Type: application/json
-```
-
-- Response  - 200
-
-```jsx
-HTTP/1.1 200
-
-[
-  {
-	  "recordId": ,
-    "sensorType": {
-      "sensorType": "humidity",
-      "sensorTypeId": 2
-    },
-    "sensor": {
-      "sensorSn": "24e124785c421885",
-      "place": {
-        "placeName": "class_a",
-        "placeId": 6
-      },
-      "sensorName": null
-    }
-  }
-]
-```
-
-- Error Response - x
-
-```jsx
-
-```
+</details>
 
 
