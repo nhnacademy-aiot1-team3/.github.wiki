@@ -261,8 +261,6 @@ curl -X PUT http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorSn
 | lastUpdateDate | LocalDateTime | 필수 X | 마지막 업데이트 날짜 |
 | deviceSn | String | 필수 | 디바이스 시리얼 넘버 |
 
-</details>
-
 ### Error
 
 \
@@ -345,7 +343,6 @@ HTTP/1.1 200
 | 파라미터 | 타입 | 필수여부 | 설명 |
 | --- | --- | --- | --- |
 
-</details>
 
 ### Error
 
@@ -462,3 +459,5 @@ HTTP/1.1 401
   }
 }
 ```
+
+</details>
