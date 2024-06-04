@@ -62,7 +62,7 @@ curl -X GET http://{SERVER_URL}/api/sensor/org/{organizationId}/sensor/{sensorSn
 | 파라미터 | 타입 | 필수여부 | 설명 |
 | --- | --- | --- | --- |
 | functionId | Long | 필수 | 기능 번호 |
-| functionName | Long | 필수 | 기능 이름 |
+| functionName | String | 필수 | 기능 이름 |
 | deviceSn | String | 필수 | 디바이스 시리얼 넘버 |
 | value | Object | 필수 | 마지막 업데이트 날짜 |
 
