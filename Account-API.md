@@ -3,6 +3,8 @@
 - 사용자의 정보 생성, 조회, 수정, 삭제하는 기능을 제공합니다.
 - [Member API](https://github.com/nhnacademy-aiot1-team3/.github/wiki/Member-API)
 - [Organization API](https://github.com/nhnacademy-aiot1-team3/.github/wiki/Organization-API)
+- [MemberOrgs API](https://github.com/nhnacademy-aiot1-team3/.github/wiki/MemberOrgs-API)
+- [Notification API](https://github.com/nhnacademy-aiot1-team3/.github/wiki/Notification-API)
 
 \
 &nbsp;
