@@ -29,6 +29,14 @@ curl -X GET http://{SERVER_URL}/api/account/organizations/{organizationId}/membe
 | --- | --- |
 | GET | http://{SERVER_URL}/api/account/organizations/{organizationId}/members/{memberId} |
 
+\
+&nbsp;
+**Request Header**
+
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| Content-Type | String | 필수 | application/json |
+
 ### Response
 
 \
@@ -116,6 +124,15 @@ curl -X GET http://{SERVER_URL}/api/account/organizations/members-without/me
 | 메서드 | 요청 URL |
 | --- | --- |
 | GET | http://{SERVER_URL}/api/account/organization/members-without/meme |
+
+\
+&nbsp;
+**Request Header**
+
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| Content-Type | String | 필수 | application/json |
+| X-USER-ID | String | 필수 | userId |
 
 ### Response
 \
@@ -264,6 +281,16 @@ curl -X GET http://{SERVER_URL}/api/account/organizations/member \
 | --- | --- |
 | GET | http://{SERVER_URL}/api/account/organizations/member |
 
+\
+&nbsp;
+**Request Header**
+
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| Content-Type | String | 필수 | application/json |
+| Accept | String | 필수 | application/json |
+| X-USER-ID | String | 필수 | userId |
+
 ### Response
 \
 &nbsp;
@@ -403,6 +430,23 @@ curl -X POST http://{SERVER_URL}/api/account/organizations/{organizationId}/memb
 | --- | --- |
 | POST | http://{SERVER_URL}/api/account/organizations/{organizationId}/members |
 
+\
+&nbsp;
+**Request Header**
+
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| Content-Type | String | 필수 | application/json |
+| X-USER-ID | String | 필수 | userId |
+
+\
+&nbsp;
+**Request Elements**
+
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| organizationId | Long | 필수 | 조직 ID |
+
 ### Response
 
 \
@@ -468,42 +512,53 @@ curl -X POST http://{SERVER_URL}/api/account/organizations/{organizationId}/memb
 <summary><h2>MemberOrgs의 state 변경</h2></summary>
 MemberOrgs의 state 변경합니다.
 
+### Request
 
-|  | method | path | queryString |
-| --- | --- | --- | --- |
-| 수정 | PUT | /api/account/organizations/{organizationId}/members/{memberId} | ?state={state} |
-- Request Header
-
-```jsx
-PUT localhost:8090/api/account/organizations/2/members/testId2?state=2
-Content-Type: application/json
-Accept: application/json
+```bash
+curl -X PUT http://{SERVER_URL}/api/account/organizations/{organizationId}/members/{memberId}?state={state} \
+ -H "Content-Type": "application/json" \
+ -H "Accept": "application/json"
 ```
 
-- Request body - X
-- Response body - 200
+| 메서드 | 요청 URL |
+| --- | --- |
+| PUT | /api/account/organizations/{organizationId}/members/{memberId}?state={state} |
 
-```jsx
-HTTP/1.1 200 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 08 May 2024 07:04:59 GMT
+\
+&nbsp;
+**Request Header**
 
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| Content-Type | String | 필수 | application/json |
+| Accept | String | 필수 | application/json |
+
+\
+&nbsp;
+**Request Elements**
+
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| organizationId | Long | 필수 | 조직 ID |
+| memberId | String | 필수 | 맴버 ID |
+| stateId | Integer | 필수 | 상태 ID |
+
+### Response
+
+\
+&nbsp;
+**성공 시**
+```json
 {
   "message": "success"
 }
 ```
 
-- Error Response - 404
+\
+&nbsp;
+**없는 멤버일 때**
 
-404 - 없는 멤버
-
-```jsx
-HTTP/1.1 404 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Fri, 10 May 2024 05:38:08 GMT
-
+```json
 {
   "header": {
     "resultCode": 404,
@@ -515,15 +570,11 @@ Date: Fri, 10 May 2024 05:38:08 GMT
   }
 }
 ```
+\
+&nbsp;
+**없는 조직일 때**
 
-404 -  없는 조직
-
-```jsx
-HTTP/1.1 404 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Fri, 10 May 2024 05:37:52 GMT
-
+```json
 {
   "header": {
     "resultCode": 404,
@@ -536,14 +587,11 @@ Date: Fri, 10 May 2024 05:37:52 GMT
 }
 ```
 
-404 - MemberOrgs에 없음
+\
+&nbsp;
+**MemberOrgs에 없을 때**
 
-```jsx
-HTTP/1.1 404 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 08 May 2024 07:06:41 GMT
-
+```json
 {
   "header": {
     "resultCode": 404,
@@ -561,42 +609,43 @@ Date: Wed, 08 May 2024 07:06:41 GMT
 <summary><h2>조직 멤버 매핑 삭제</h2></summary>
 조직 멤버 매핑 삭제합니다.
 
+### Request
 
-| 기능 | method | path | queryString |
-| --- | --- | --- | --- |
-| 삭제 | DELETE | /api/account/organizations/{organizationId}/members/{memberId} |  |
-- Request Header
-
-```jsx
-DELETE localhost:8090/api/account/organizations/1/members/{memberId}
-Content-Type: application/json
-Accept: application/json
+```bash
+curl -X DELETE http://{SERVER_URL}/api/account/organizations/{organizationId}/members/{memberId} \
+ -H "Content-Type": "application/json" \
+ -H "Accept" : "application/json"
 ```
 
-- Request body - X
-- Response body - 200
+| 메서드 | 요청 URL |
+| --- | --- |
+| DELETE | /api/account/organizations/{organizationId}/members/{memberId} |  |
 
-```jsx
-HTTP/1.1 200 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 08 May 2024 07:20:43 GMT
+\
+&nbsp;
+**Request Header**
 
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| Content-Type | String | 필수 | application/json |
+| Accept | String | 필수 | application/json |
+
+### Response
+
+\
+&nbsp;
+**성공 시**
+```json
 {
   "message": "success"
 }
 ```
 
-- Error Response - 404
+\
+&nbsp;
+**없는 조직일 때**
 
-404 - 없는 조직
-
-```jsx
-HTTP/1.1 404 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 08 May 2024 07:22:31 GMT
-
+```json
 {
   "header": {
     "resultCode": 404,
@@ -610,14 +659,11 @@ Date: Wed, 08 May 2024 07:22:31 GMT
 
 ```
 
-404 - 없는 멤버
+\
+&nbsp;
+**없는 멤버일 때**
 
-```jsx
-HTTP/1.1 404 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 08 May 2024 07:24:10 GMT
-
+```json
 {
   "header": {
     "resultCode": 404,
@@ -630,14 +676,11 @@ Date: Wed, 08 May 2024 07:24:10 GMT
 }
 ```
 
-404 - 해당 조직에 없는 멤버
+\
+&nbsp;
+**해당 조직에 없는 멤버일 때**
 
-```jsx
-HTTP/1.1 404 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 08 May 2024 07:25:19 GMT
-
+```json
 {
   "header": {
     "resultCode": 404,
