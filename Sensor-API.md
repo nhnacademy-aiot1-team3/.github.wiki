@@ -1,5 +1,11 @@
 ### Sensor API
 
+* [SensorList API](https://github.com/nhnacademy-aiot1-team3/.github/wiki/SensorList-API)
+* [SensorTypeMapping API](https://github.com/nhnacademy-aiot1-team3/.github/wiki/SensorTypeMapping-Api)
+* [Config API](https://github.com/nhnacademy-aiot1-team3/.github/wiki/CONFIG-API)
+* [GeneralConfig API](https://github.com/nhnacademy-aiot1-team3/.github/wiki/GeneralConfig-API)
+* [BatteryLevel API](https://github.com/nhnacademy-aiot1-team3/.github/wiki/BatteryLevel-API)
+
 | 구분 | API 명 | 설명 |
 |-----|-----|-----|
 | 센서 생성 | [센서 생성](#센서-생성) | |
