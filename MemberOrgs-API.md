@@ -180,29 +180,34 @@ curl -X GET http://{SERVER_URL}/api/account/organizations/members-without/me
 <summary><h2>멤버가 속한 조직 리스트 들고오기</h2></summary>
 멤버가 속한 조직 리스트 들고옵니다.
 
+### Request
 
-| 기능 | method | path | queryString |
-| --- | --- | --- | --- |
-| 조회 | GET | /api/account/organizations/members/{memberId} |  |
-- Request
-
-```jsx
-GET localhost:8090/api/account/organizations/members/testId2
-Content-Type: application/json
-Accept: application/json
+```bash
+curl -X GET http://{SERVER_URL}/api/account/organizations/members/{memberId} \
+ -H "Content-Type": "application/json" \
+ -H "Accept": "application/json"
 ```
 
-- Response body - 200
+| 메서드 | 요청 URL |
+| --- | --- |
+| GET | http://{SERVER_URL}/api/account/organizations/members/{memberId} |
 
-```jsx
-HTTP/1.1 200 
-Vary: Origin
-Vary: Access-Control-Request-Method
-Vary: Access-Control-Request-Headers
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Tue, 14 May 2024 05:00:55 GMT
+\
+&nbsp;
+**Request Header**
 
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| Content-Type | String | 필수 | application/json |
+| Accept | String | 필수 | application/json |
+
+### Response
+
+\
+&nbsp;
+**성공 시**
+
+```json
 [
   {
     "state": 1,
@@ -224,16 +229,11 @@ Date: Tue, 14 May 2024 05:00:55 GMT
   
 ```
 
-- Error Response - 404
+\
+&nbsp;
+**없는 멤버일 때**
 
-없는 멤버
-
-```jsx
-HTTP/1.1 404 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 08 May 2024 02:28:59 GMT
-
+```json
 {
   "header": {
     "resultCode": 404,
@@ -251,30 +251,24 @@ Date: Wed, 08 May 2024 02:28:59 GMT
 <summary><h2>본인이 속한 조직 리스트 들고오기</h2></summary>
 본인이 속한 조직 리스트 들고옵니다.
 
+### Request
 
-| 기능 | method | path | queryString |
-| --- | --- | --- | --- |
-| 조회 | GET | /api/account/organizations/member |  |
-- Request
-
-```jsx
-GET localhost:8090/api/account/organizations/members/testId2
-Content-Type: application/json
-Accept: application/json
-X-USER-ID: testId2
+```bash
+curl -X GET http://{SERVER_URL}/api/account/organizations/member \
+ -H "Content-Type": "application/json" \
+ -H "Accept" : "application/json" \
+ -H "X-USER-ID": "testId2"
 ```
 
-- Response body - 200
+| 메서드 | 요청 URL |
+| --- | --- |
+| GET | http://{SERVER_URL}/api/account/organizations/member |
 
-```jsx
-HTTP/1.1 200 
-Vary: Origin
-Vary: Access-Control-Request-Method
-Vary: Access-Control-Request-Headers
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Tue, 14 May 2024 05:00:55 GMT
-
+### Response
+\
+&nbsp;
+**성공 시**
+```json
 [
   {
     "state": 1,
@@ -295,17 +289,11 @@ Date: Tue, 14 May 2024 05:00:55 GMT
     "organizationName": "nhn 대구"
   
 ```
+\
+&nbsp;
+**없는 멤버일 때**
 
-- Error Response - 404
-
-없는 멤버
-
-```jsx
-HTTP/1.1 404 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 08 May 2024 02:28:59 GMT
-
+```json
 {
   "header": {
     "resultCode": 404,
@@ -322,29 +310,43 @@ Date: Wed, 08 May 2024 02:28:59 GMT
 <summary><h2>state와 role에 따른 멤버 들고오기</h2></summary>
 state와 role에 따른 멤버 들고옵니다.
 
+### Request
 
-| 기능 | method | path | queryString |
-| --- | --- | --- | --- |
-| 조회 | GET | /api/account/organizations/{organizationId}/members/state | ?state={state}&role={roleName} |
-- Request
-
-```jsx
-GET localhost:8090/api/account/organizations/1/members/state?state=2&role=ROLE_OWNER
-Content-Type: application/json
-Accept: application/json
+```bash
+curl -X GET http://{SERVER_URL}/api/account/organizations{organizationId}/members/state?state={state}&role={roleName} \
+ -H "Content-Type": "application/json" \
+ -H "Accept" : "application/json"
 ```
 
-- Response body - 200 (id, email, roleNumber, state)
+| 메서드 | 요청 URL |
+| --- | --- |
+| GET | http://{SERVER_URL}/api/account/organizations/{organizationId}/members/state?state={state}&role={roleName} |
 
-```jsx
-HTTP/1.1 200 
-Vary: Origin
-Vary: Access-Control-Request-Method
-Vary: Access-Control-Request-Headers
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Tue, 14 May 2024 05:05:53 GMT
+\
+&nbsp;
+**Request Header**
 
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| Content-Type | String | 필수 | application/json |
+| Accept | String | 필수 | application/json |
+
+\
+&nbsp;
+**Request Elements**
+
+| 파라미터 | 타입 | 필수여부 | 설명 |
+| --- | --- | --- | --- |
+| organizationId | Long | 필수 | 조직 ID |
+| stateId | Integer | 필수 | 상태 ID |
+| roleName | String | 필수 | 권한명 |
+
+### Response
+\
+&nbsp;
+**성공 시**
+
+```json
 [
   {
     "memberId": "owner",
@@ -367,16 +369,11 @@ Date: Tue, 14 May 2024 05:05:53 GMT
 ]
 ```
 
-- Error Response - 404
+\
+&nbsp;
+**없는 역할 입력 시**
 
-없는 역할 입력
-
-```jsx
-HTTP/1.1 404 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 08 May 2024 05:22:32 GMT
-
+```json
 {
   "header": {
     "resultCode": 404,
@@ -394,43 +391,34 @@ Date: Wed, 08 May 2024 05:22:32 GMT
 <summary><h2>조직 - 멤버 매핑 추가</h2></summary>
 조직 - 멤버 매핑 추가합니다.
 
+### Request
 
-| 기능 | method | path | queryString |
-| --- | --- | --- | --- |
-| 생성 | POST | /api/account/organizations/{organizationId}/members |  |
-- Request Header
-
-```jsx
-POST localhost:8090/api/account/organizations/1/members
-Content-Type: application/json
-X-USER-ID: testId3
+```bash
+curl -X POST http://{SERVER_URL}/api/account/organizations/{organizationId}/members \
+ -H "Content-Type": "application/json" \
+ -H "X-USER-ID": "testId3"
 ```
 
-- Request Body - X
-- Response body - 201
+| 메서드 | 요청 URL |
+| --- | --- |
+| POST | http://{SERVER_URL}/api/account/organizations/{organizationId}/members |
 
-```jsx
-HTTP/1.1 201 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 01 May 2024 08:47:14 GMT
+### Response
 
+\
+&nbsp;
+**성공 시**
+```json
 {
   "message": "success"
 }
 ```
 
-- Error Response - 400
+\
+&nbsp;
+**이미 신청되었을 때**
 
-400 - 이미 신청되었음
-
-```jsx
-HTTP/1.1 400 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 08 May 2024 06:49:55 GMT
-Connection: close
-
+```json
 {
   "header": {
     "resultCode": 400,
@@ -442,15 +430,11 @@ Connection: close
   }
 }
 ```
+\
+&nbsp;
+**없는 멤버일 때**
 
-404 - 없는 멤버
-
-```jsx
-HTTP/1.1 404 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 08 May 2024 06:53:34 GMT
-
+```json
 {
   "header": {
     "resultCode": 404,
@@ -462,15 +446,11 @@ Date: Wed, 08 May 2024 06:53:34 GMT
   }
 }
 ```
+\
+&nbsp;
+**없는 조직일 때**
 
-404 - 없는 조직
-
-```jsx
-HTTP/1.1 404 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 08 May 2024 06:54:56 GMT
-
+```json
 {
   "header": {
     "resultCode": 404,
